@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who's on Trial? - LawGames</title>
+    <link rel="stylesheet" href="../../theme.css">
+    <style>
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--color-bg-secondary);
+            color: var(--color-text-primary);
+            margin: 0;
+            padding: var(--spacing-md);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* ===== Menu Screen ===== */
+        .menu-screen {
+            padding: var(--spacing-lg) 0;
+        }
+
+        .menu-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .menu-header h2 {
+            font-size: var(--font-size-2xl);
+            margin: 0 0 var(--spacing-sm) 0;
+            font-weight: var(--font-weight-bold);
+        }
+
+        .menu-header p {
+            color: var(--color-text-secondary);
+            margin: 0;
+            font-size: var(--font-size-sm);
+        }
+
+        .scenario-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .scenario-card {
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .scenario-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--color-subject-crim);
+        }
+
+        .scenario-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: var(--spacing-sm);
+        }
+
+        .scenario-card-title {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            margin: 0;
+            flex: 1;
+        }
+
+        .scenario-card-badge {
+            font-size: var(--font-size-sm);
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .stars {
+            font-size: var(--font-size-base);
+            letter-spacing: 2px;
+        }
+
+        /* ===== Game Screen ===== */
+        .game-screen {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .game-screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .game-header {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .game-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            margin: 0 0 var(--spacing-sm) 0;
+            color: var(--color-subject-crim);
+        }
+
+        .clue-counter {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        /* Fact pattern area */
+        .fact-pattern-container {
+            background: linear-gradient(to bottom, rgba(255, 250, 235, 0.5), rgba(255, 250, 230, 0.3));
+            border-left: 4px solid var(--color-subject-crim);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+            border-radius: var(--radius-md);
+            font-family: var(--font-serif);
+            line-height: var(--line-height-relaxed);
+        }
+
+        [data-theme="dark"] .fact-pattern-container {
+            background: linear-gradient(to bottom, rgba(100, 50, 40, 0.2), rgba(100, 40, 40, 0.15));
+        }
+
+        .fact-sentence {
+            font-size: var(--font-size-base);
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text-primary);
+            animation: sentenceFadeIn 0.5s ease-in-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes sentenceFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fact-sentence:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Lock-in form */
+        .lock-in-form {
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            display: none;
+        }
+
+        .lock-in-form.active {
+            display: block;
+            animation: formSlideIn 0.3s ease-in-out;
+        }
+
+        @keyframes formSlideIn {
+            from {
+                opacity: 0;
+                max-height: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                max-height: 1000px;
+                transform: translateY(0);
+            }
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-label {
+            display: block;
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-sm);
+            color: var(--color-text-primary);
+        }
+
+        .custom-select {
+            width: 100%;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            font-size: var(--font-size-base);
+            cursor: pointer;
+            transition: border-color var(--transition-fast);
+            appearance: none;
+            padding-right: 32px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23333' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+
+        [data-theme="dark"] .custom-select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23f5f5f5' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+        }
+
+        .custom-select:hover {
+            border-color: var(--color-subject-crim);
+        }
+
+        .custom-select:focus {
+            outline: none;
+            border-color: var(--color-subject-crim);
+            box-shadow: 0 0 0 2px rgba(196, 48, 43, 0.1);
+        }
+
+        /* Button styles */
+        .button-group {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+            flex-wrap: wrap;
+        }
+
+        button, .button {
+            padding: var(--spacing-sm) var(--spacing-lg);
+            border: none;
+            border-radius: var(--radius-md);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-semibold);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .button-primary {
+            background-color: var(--color-subject-crim);
+            color: white;
+        }
+
+        .button-primary:hover {
+            background-color: #a62823;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .button-primary:active {
+            transform: translateY(0);
+        }
+
+        .button-secondary {
+            background-color: var(--color-bg-tertiary);
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border);
+        }
+
+        .button-secondary:hover {
+            background-color: var(--color-border);
+            transform: translateY(-2px);
+        }
+
+        .button-secondary:active {
+            transform: translateY(0);
+        }
+
+        .button-cancel {
+            background-color: transparent;
+            color: var(--color-text-secondary);
+            border: 1px solid var(--color-border);
+        }
+
+        .button-cancel:hover {
+            color: var(--color-text-primary);
+            border-color: var(--color-text-primary);
+        }
+
+        .button-large {
+            padding: var(--spacing-md) var(--spacing-2xl);
+            font-size: var(--font-size-lg);
+            width: 100%;
+        }
+
+        /* ===== Results Screen ===== */
+        .results-screen {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .results-screen.active {
+            display: block;
+        }
+
+        .results-header {
+            text-align: center;
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .results-title {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            margin: 0 0 var(--spacing-xl) 0;
+        }
+
+        .star-display {
+            font-size: 3rem;
+            letter-spacing: 6px;
+            margin-bottom: var(--spacing-lg);
+            text-align: center;
+        }
+
+        .star-display .star {
+            display: inline-block;
+            animation: starPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            transform-origin: center;
+        }
+
+        @keyframes starPop {
+            0% {
+                transform: scale(0);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .comparison-item {
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            padding: var(--spacing-lg);
+        }
+
+        .comparison-label {
+            font-size: var(--font-size-sm);
+            font-weight: var(--font-weight-semibold);
+            color: var(--color-text-secondary);
+            margin-bottom: var(--spacing-md);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .comparison-answer {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .comparison-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            font-size: var(--font-size-sm);
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            font-weight: var(--font-weight-semibold);
+        }
+
+        .badge-correct {
+            background-color: rgba(106, 170, 100, 0.1);
+            color: var(--color-correct);
+        }
+
+        .badge-incorrect {
+            background-color: rgba(201, 69, 58, 0.1);
+            color: var(--color-wrong);
+        }
+
+        /* Analysis tabs */
+        .analysis-tabs {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .tabs-header {
+            display: flex;
+            border-bottom: 2px solid var(--color-border);
+            gap: 0;
+            margin-bottom: 0;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            background: none;
+            border: none;
+            padding: var(--spacing-md) var(--spacing-lg);
+            font-size: var(--font-size-base);
+            font-weight: var(--font-weight-medium);
+            cursor: pointer;
+            color: var(--color-text-secondary);
+            border-bottom: 3px solid transparent;
+            transition: all var(--transition-fast);
+            margin: 0;
+            margin-bottom: -2px;
+        }
+
+        .tab-button:hover {
+            color: var(--color-text-primary);
+        }
+
+        .tab-button.active {
+            color: var(--color-subject-crim);
+            border-bottom-color: var(--color-subject-crim);
+        }
+
+        .tab-content {
+            display: none;
+            padding: var(--spacing-lg);
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
+            border-top: none;
+            border-radius: 0 0 var(--radius-md) var(--radius-md);
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .tab-content h4 {
+            margin-top: 0;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .tab-content p {
+            line-height: var(--line-height-relaxed);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .tab-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .case-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .case-list li {
+            padding: var(--spacing-sm) 0;
+            border-bottom: 1px solid var(--color-border-subtle);
+            font-family: var(--font-serif);
+            font-style: italic;
+        }
+
+        .case-list li:last-child {
+            border-bottom: none;
+        }
+
+        .issue-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .issue-list li {
+            padding: var(--spacing-sm) 0;
+            padding-left: var(--spacing-lg);
+            position: relative;
+        }
+
+        .issue-list li:before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--color-subject-crim);
+            font-weight: bold;
+        }
+
+        /* Full fact pattern */
+        .full-fact-pattern {
+            background: linear-gradient(to bottom, rgba(255, 250, 235, 0.5), rgba(255, 250, 230, 0.3));
+            border-left: 4px solid var(--color-subject-crim);
+            padding: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+            border-radius: var(--radius-md);
+            font-family: var(--font-serif);
+            line-height: var(--line-height-relaxed);
+        }
+
+        [data-theme="dark"] .full-fact-pattern {
+            background: linear-gradient(to bottom, rgba(100, 50, 40, 0.2), rgba(100, 40, 40, 0.15));
+        }
+
+        .full-fact-pattern p {
+            margin: var(--spacing-md) 0;
+        }
+
+        .full-fact-pattern p:first-child {
+            margin-top: 0;
+        }
+
+        .full-fact-pattern p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Share button */
+        .share-button {
+            background-color: var(--color-bg-tertiary);
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border);
+        }
+
+        .share-button:hover {
+            background-color: var(--color-border);
+        }
+
+        .share-icon {
+            margin-right: var(--spacing-xs);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .scenario-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            button, .button {
+                width: 100%;
+            }
+
+            .comparison-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs-header {
+                flex-direction: column;
+            }
+
+            .tab-button {
+                border-bottom: none;
+                border-left: 3px solid transparent;
+                padding-left: var(--spacing-lg);
+            }
+
+            .tab-button.active {
+                border-left-color: var(--color-subject-crim);
+                border-bottom-color: transparent;
+            }
+
+            .tab-content {
+                border-radius: var(--radius-md);
+                border: 1px solid var(--color-border);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header inserted here -->
+        <div id="header"></div>
+
+        <!-- Menu Screen -->
+        <div id="menuScreen" class="menu-screen active">
+            <div class="menu-header">
+                <h2>⚖️ Who's on Trial?</h2>
+                <p>Read the facts, lock in your verdict, and learn criminal law</p>
+            </div>
+            <div id="scenarioGrid" class="scenario-grid"></div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="game-screen">
+            <div class="game-header">
+                <h2 class="game-title" id="gameTitle"></h2>
+                <div class="clue-counter" id="clueCounter"></div>
+            </div>
+
+            <div class="fact-pattern-container" id="factPattern"></div>
+
+            <div class="lock-in-form" id="lockInForm">
+                <div class="form-group">
+                    <label class="form-label">Best Charge:</label>
+                    <select class="custom-select" id="chargeSelect"></select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Strongest Defense:</label>
+                    <select class="custom-select" id="defenseSelect"></select>
+                </div>
+                <div class="button-group">
+                    <button class="button button-primary button-large" id="confirmButton">Confirm</button>
+                    <button class="button button-cancel button-large" id="cancelButton">Cancel</button>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="button button-primary button-large" id="revealButton">Reveal Next Clue</button>
+                <button class="button button-secondary button-large" id="lockInButton" style="display: none;">Lock In Answer</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="results-screen">
+            <div class="results-header">
+                <h2 class="results-title" id="resultsTitle"></h2>
+                <div class="star-display" id="starDisplay"></div>
+            </div>
+
+            <div class="full-fact-pattern" id="fullFactPattern"></div>
+
+            <h3 style="margin-top: var(--spacing-xl); margin-bottom: var(--spacing-lg); font-size: var(--font-size-lg);">Your Answer</h3>
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <div class="comparison-label">Charge</div>
+                    <div class="comparison-answer" id="yourCharge"></div>
+                    <div class="comparison-badge" id="chargeBadge"></div>
+                </div>
+                <div class="comparison-item">
+                    <div class="comparison-label">Defense</div>
+                    <div class="comparison-answer" id="yourDefense"></div>
+                    <div class="comparison-badge" id="defenseBadge"></div>
+                </div>
+            </div>
+
+            <div class="analysis-tabs">
+                <div class="tabs-header">
+                    <button class="tab-button active" data-tab="prosecution">Prosecution</button>
+                    <button class="tab-button" data-tab="defense">Defense</button>
+                    <button class="tab-button" data-tab="cases">Key Cases</button>
+                    <button class="tab-button" data-tab="issues">Other Issues</button>
+                </div>
+
+                <div class="tab-content active" id="tab-prosecution"></div>
+                <div class="tab-content" id="tab-defense"></div>
+                <div class="tab-content" id="tab-cases"></div>
+                <div class="tab-content" id="tab-issues"></div>
+            </div>
+
+            <div class="button-group" style="margin-top: var(--spacing-2xl);">
+                <button class="button button-primary button-large" id="nextScenarioButton">Next Scenario</button>
+                <button class="button button-secondary button-large" id="backToMenuButton">Back to Menu</button>
+                <button class="button share-button button-large" id="shareButton"><span class="share-icon">⚖️</span>Share Result</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../shared.js"></script>
+    <script>
+        // Who's on Trial - Criminal Law Game
+        (function() {
+            'use strict';
+
+            // ===== STATE =====
+            const state = {
+                currentScenario: null,
+                currentSentenceIndex: 0,
+                selectedCharge: null,
+                selectedDefense: null,
+                locked: false,
+                scenarios: [],
+                completed: {} // map of scenario id -> { charge, defense, stars }
+            };
+
+            // ===== INITIALIZATION =====
+            function init() {
+                // Create header
+                document.getElementById('header').appendChild(
+                    LawGames.createHeader("Who's on Trial?", false)
+                );
+
+                // Load completed scenarios from localStorage
+                loadCompleted();
+
+                // Load scenarios data
+                LawGames.loadJSON('data/crim/trial.json').then(function(data) {
+                    state.scenarios = data.scenarios;
+                    renderMenu();
+                }).catch(function(err) {
+                    console.error('Failed to load scenarios:', err);
+                    alert('Failed to load game data. Please refresh the page.');
+                });
+
+                // Setup event listeners
+                setupEventListeners();
+            }
+
+            function setupEventListeners() {
+                // Game screen buttons
+                document.getElementById('revealButton').addEventListener('click', revealNextSentence);
+                document.getElementById('lockInButton').addEventListener('click', showLockInForm);
+                document.getElementById('confirmButton').addEventListener('click', confirmAnswer);
+                document.getElementById('cancelButton').addEventListener('click', hideLockInForm);
+
+                // Results screen buttons
+                document.getElementById('nextScenarioButton').addEventListener('click', nextScenario);
+                document.getElementById('backToMenuButton').addEventListener('click', backToMenu);
+                document.getElementById('shareButton').addEventListener('click', shareResult);
+
+                // Tab buttons
+                document.querySelectorAll('.tab-button').forEach(function(btn) {
+                    btn.addEventListener('click', switchTab);
+                });
+            }
+
+            // ===== MENU =====
+            function renderMenu() {
+                const grid = document.getElementById('scenarioGrid');
+                grid.innerHTML = '';
+
+                state.scenarios.forEach(function(scenario) {
+                    const card = document.createElement('div');
+                    card.className = 'scenario-card';
+                    card.style.cursor = 'pointer';
+
+                    const completed = state.completed[scenario.id];
+                    const hasCheckmark = completed ? '✓' : '';
+                    const starsDisplay = completed ? formatStars(completed.stars) : '';
+
+                    card.innerHTML = `
+                        <div class="scenario-card-header">
+                            <h3 class="scenario-card-title">${scenario.title}</h3>
+                            ${hasCheckmark ? `<span class="scenario-card-badge">${hasCheckmark}</span>` : ''}
+                        </div>
+                        ${starsDisplay ? `<div class="stars">${starsDisplay}</div>` : ''}
+                    `;
+
+                    card.addEventListener('click', function() {
+                        startScenario(scenario.id);
+                    });
+
+                    grid.appendChild(card);
+                });
+            }
+
+            // ===== GAME FLOW =====
+            function startScenario(scenarioId) {
+                const scenario = state.scenarios.find(function(s) {
+                    return s.id === scenarioId;
+                });
+
+                if (!scenario) return;
+
+                state.currentScenario = scenario;
+                state.currentSentenceIndex = 0;
+                state.selectedCharge = null;
+                state.selectedDefense = null;
+                state.locked = false;
+
+                document.getElementById('menuScreen').classList.remove('active');
+                document.getElementById('resultsScreen').classList.remove('active');
+                document.getElementById('gameScreen').classList.add('active');
+
+                document.getElementById('gameTitle').textContent = scenario.title;
+
+                // Populate dropdowns
+                populateDropdowns();
+
+                // Show first sentence with small delay for better UX
+                setTimeout(revealNextSentence, 100);
+            }
+
+            function populateDropdowns() {
+                const scenario = state.currentScenario;
+                const chargeSelect = document.getElementById('chargeSelect');
+                const defenseSelect = document.getElementById('defenseSelect');
+
+                chargeSelect.innerHTML = '<option value="">-- Select a charge --</option>';
+                scenario.charge_options.forEach(function(option) {
+                    const opt = document.createElement('option');
+                    opt.value = option;
+                    opt.textContent = option;
+                    chargeSelect.appendChild(opt);
+                });
+
+                defenseSelect.innerHTML = '<option value="">-- Select a defense --</option>';
+                scenario.defense_options.forEach(function(option) {
+                    const opt = document.createElement('option');
+                    opt.value = option;
+                    opt.textContent = option;
+                    defenseSelect.appendChild(opt);
+                });
+
+                chargeSelect.addEventListener('change', function() {
+                    state.selectedCharge = this.value;
+                });
+
+                defenseSelect.addEventListener('change', function() {
+                    state.selectedDefense = this.value;
+                });
+            }
+
+            function revealNextSentence() {
+                const scenario = state.currentScenario;
+
+                if (state.currentSentenceIndex < scenario.sentences.length) {
+                    const factPattern = document.getElementById('factPattern');
+                    const sentence = scenario.sentences[state.currentSentenceIndex];
+
+                    const sentenceEl = document.createElement('div');
+                    sentenceEl.className = 'fact-sentence';
+                    sentenceEl.textContent = sentence;
+
+                    // Stagger animation timing for visual effect
+                    sentenceEl.style.animationDelay = (state.currentSentenceIndex * 0.1) + 's';
+
+                    factPattern.appendChild(sentenceEl);
+
+                    state.currentSentenceIndex++;
+
+                    // Update counter
+                    updateClueCounter();
+
+                    // Show lock-in button after 2 sentences
+                    if (state.currentSentenceIndex >= 2) {
+                        document.getElementById('lockInButton').style.display = 'block';
+                    }
+
+                    // Hide reveal button if all sentences shown
+                    if (state.currentSentenceIndex >= scenario.sentences.length) {
+                        document.getElementById('revealButton').style.display = 'none';
+                    }
+                }
+            }
+
+            function updateClueCounter() {
+                const scenario = state.currentScenario;
+                const counter = document.getElementById('clueCounter');
+                counter.textContent = `Clue ${state.currentSentenceIndex} of ${scenario.sentences.length}`;
+            }
+
+            function showLockInForm() {
+                document.getElementById('lockInForm').classList.add('active');
+                // Reset selections
+                state.selectedCharge = null;
+                state.selectedDefense = null;
+                document.getElementById('chargeSelect').value = '';
+                document.getElementById('defenseSelect').value = '';
+            }
+
+            function hideLockInForm() {
+                document.getElementById('lockInForm').classList.remove('active');
+            }
+
+            function confirmAnswer() {
+                if (!state.selectedCharge || !state.selectedDefense) {
+                    alert('Please select both a charge and a defense.');
+                    return;
+                }
+
+                state.locked = true;
+                showResults();
+            }
+
+            // ===== RESULTS =====
+            function showResults() {
+                const scenario = state.currentScenario;
+
+                // Calculate stars
+                let stars = calculateStars();
+
+                // Save result
+                const result = {
+                    charge: state.selectedCharge,
+                    defense: state.selectedDefense,
+                    stars: stars,
+                    sentencesRevealed: state.currentSentenceIndex
+                };
+                state.completed[scenario.id] = result;
+                saveCompleted();
+
+                // Record in stats system
+                const chargeCorrect = state.selectedCharge === scenario.best_charge ? 1 : 0;
+                const defenseCorrect = state.selectedDefense === scenario.best_defense ? 1 : 0;
+                LawGames.recordGame('trial', {
+                    won: chargeCorrect && defenseCorrect,
+                    attempts: state.currentSentenceIndex,
+                    score: stars,
+                    topics: [scenario.id.toString()]
+                });
+
+                // Hide game screen, show results
+                document.getElementById('gameScreen').classList.remove('active');
+                document.getElementById('resultsScreen').classList.add('active');
+
+                // Populate results
+                document.getElementById('resultsTitle').textContent = scenario.title;
+
+                // Full fact pattern
+                const fullFactPattern = document.getElementById('fullFactPattern');
+                fullFactPattern.innerHTML = scenario.sentences.map(function(s) {
+                    return '<p>' + s + '</p>';
+                }).join('');
+
+                // Your answers
+                document.getElementById('yourCharge').textContent = state.selectedCharge || 'Not selected';
+                document.getElementById('yourDefense').textContent = state.selectedDefense || 'Not selected';
+
+                // Charge badge
+                const chargeCorrect = state.selectedCharge === scenario.best_charge;
+                const chargeBadge = document.getElementById('chargeBadge');
+                chargeBadge.innerHTML = chargeCorrect
+                    ? '<span style="color: var(--color-correct);">✓ Correct</span>'
+                    : '<span style="color: var(--color-wrong);">✗ Incorrect</span>';
+                chargeBadge.className = 'comparison-badge ' + (chargeCorrect ? 'badge-correct' : 'badge-incorrect');
+
+                // Defense badge
+                const defenseCorrect = state.selectedDefense === scenario.best_defense;
+                const defenseBadge = document.getElementById('defenseBadge');
+                defenseBadge.innerHTML = defenseCorrect
+                    ? '<span style="color: var(--color-correct);">✓ Correct</span>'
+                    : '<span style="color: var(--color-wrong);">✗ Incorrect</span>';
+                defenseBadge.className = 'comparison-badge ' + (defenseCorrect ? 'badge-correct' : 'badge-incorrect');
+
+                // Populate analysis tabs
+                populateAnalysisTabs();
+
+                // Display stars with animation
+                displayStars(stars);
+            }
+
+            function calculateStars() {
+                const scenario = state.currentScenario;
+                const totalSentences = scenario.sentences.length;
+                let stars = 1; // minimum 1 star
+
+                // Base stars on when they locked in
+                if (state.currentSentenceIndex <= 2) {
+                    stars = 5;
+                } else if (state.currentSentenceIndex === 3) {
+                    stars = 4;
+                } else if (state.currentSentenceIndex === 4) {
+                    stars = 3;
+                } else if (state.currentSentenceIndex === 5) {
+                    stars = 2;
+                } else {
+                    stars = 1;
+                }
+
+                // Bonus stars for correct answers
+                if (state.selectedCharge === scenario.best_charge) {
+                    stars++;
+                }
+                if (state.selectedDefense === scenario.best_defense) {
+                    stars++;
+                }
+
+                // Cap at 7 stars
+                return Math.min(stars, 7);
+            }
+
+            function displayStars(stars) {
+                const starDisplay = document.getElementById('starDisplay');
+                starDisplay.innerHTML = '';
+
+                for (let i = 0; i < 7; i++) {
+                    const star = document.createElement('span');
+                    star.className = 'star';
+                    star.textContent = i < stars ? '★' : '☆';
+                    star.style.animationDelay = (i * 0.1) + 's';
+                    starDisplay.appendChild(star);
+                }
+            }
+
+            function populateAnalysisTabs() {
+                const scenario = state.currentScenario;
+
+                // Prosecution
+                document.getElementById('tab-prosecution').innerHTML =
+                    '<h4>Prosecution Argument</h4><p>' + scenario.analysis.prosecution + '</p>';
+
+                // Defense
+                document.getElementById('tab-defense').innerHTML =
+                    '<h4>Defense Argument</h4><p>' + scenario.analysis.defense + '</p>';
+
+                // Key Cases
+                let casesHtml = '<h4>Key Cases</h4><ul class="case-list">';
+                scenario.analysis.key_cases.forEach(function(caseTitle) {
+                    casesHtml += '<li>' + caseTitle + '</li>';
+                });
+                casesHtml += '</ul>';
+                document.getElementById('tab-cases').innerHTML = casesHtml;
+
+                // Other Issues
+                let issuesHtml = '<h4>Secondary Issues</h4><ul class="issue-list">';
+                scenario.analysis.secondary_issues.forEach(function(issue) {
+                    issuesHtml += '<li>' + issue + '</li>';
+                });
+                issuesHtml += '</ul>';
+                document.getElementById('tab-issues').innerHTML = issuesHtml;
+            }
+
+            function switchTab(e) {
+                const tabName = e.target.getAttribute('data-tab');
+
+                // Deactivate all tabs and buttons
+                document.querySelectorAll('.tab-button').forEach(function(btn) {
+                    btn.classList.remove('active');
+                });
+                document.querySelectorAll('.tab-content').forEach(function(content) {
+                    content.classList.remove('active');
+                });
+
+                // Activate selected tab
+                e.target.classList.add('active');
+                document.getElementById('tab-' + tabName).classList.add('active');
+            }
+
+            function shareResult() {
+                const scenario = state.currentScenario;
+                const stars = state.completed[scenario.id].stars;
+                const chargeCorrect = state.selectedCharge === scenario.best_charge ? '✓' : '✗';
+                const defenseCorrect = state.selectedDefense === scenario.best_defense ? '✓' : '✗';
+                const starsDisplay = formatStars(stars);
+
+                const text = `⚖️ Who's on Trial? — ${scenario.title}\n${starsDisplay}\nCharge: ${chargeCorrect} | Defense: ${defenseCorrect}\nlawgames.github.io`;
+
+                LawGames.copyShareText(text, 'Result copied to clipboard!');
+            }
+
+            function nextScenario() {
+                document.getElementById('resultsScreen').classList.remove('active');
+                document.getElementById('menuScreen').classList.add('active');
+                renderMenu();
+            }
+
+            function backToMenu() {
+                nextScenario();
+            }
+
+            // ===== UTILITIES =====
+            function formatStars(count) {
+                let stars = '';
+                for (let i = 0; i < 7; i++) {
+                    stars += i < count ? '★' : '☆';
+                }
+                return stars;
+            }
+
+            function loadCompleted() {
+                const saved = localStorage.getItem('trial-completed');
+                if (saved) {
+                    try {
+                        state.completed = JSON.parse(saved);
+                    } catch (e) {
+                        console.warn('Failed to load completed scenarios:', e);
+                    }
+                }
+            }
+
+            function saveCompleted() {
+                localStorage.setItem('trial-completed', JSON.stringify(state.completed));
+            }
+
+            // ===== START =====
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>

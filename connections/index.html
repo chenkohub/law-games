@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connections - Law Games</title>
+    <link rel="stylesheet" href="../../theme.css">
+    <style>
+        /* Connections-specific styles */
+        .connections-container {
+            padding: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .puzzle-info {
+            text-align: center;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .puzzle-info button {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 18px;
+            padding: 4px 8px;
+            transition: transform 0.2s;
+        }
+
+        .puzzle-info button:hover {
+            transform: scale(1.2);
+        }
+
+        .puzzle-info button:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Solved groups area */
+        .solved-groups {
+            margin-bottom: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .group-bar {
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13px;
+            text-align: center;
+            opacity: 0;
+            animation: slideDown 0.4s ease-out forwards;
+        }
+
+        .group-bar.yellow { background-color: var(--color-category-yellow); color: #333; }
+        .group-bar.green { background-color: var(--color-category-green); color: #333; }
+        .group-bar.blue { background-color: var(--color-category-blue); color: #333; }
+        .group-bar.purple { background-color: var(--color-category-purple); color: #fff; }
+
+        /* Grid container */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 24px;
+            transition: max-height 0.3s ease;
+        }
+
+        .grid-container.rows-3 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .grid-container.rows-2 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .grid-container.rows-1 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        /* Tile styles */
+        .tile {
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--tile-bg, #e8e8e8);
+            border: 2px solid var(--tile-border, transparent);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 12px;
+            text-align: center;
+            line-height: 1.3;
+            transition: all 0.2s ease;
+            user-select: none;
+            color: var(--text-primary);
+        }
+
+        .tile:hover {
+            background-color: var(--tile-hover-bg, #d8d8d8);
+            transform: translateY(-2px);
+        }
+
+        .tile.selected {
+            background-color: var(--tile-selected-bg, #999);
+            color: var(--text-inverted, #fff);
+            transform: scale(0.98);
+            border-color: var(--text-inverted, #fff);
+        }
+
+        .tile.animate-shake {
+            animation: shake 0.4s;
+        }
+
+        .tile.animate-bounce {
+            animation: bounce 0.6s;
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            background-color: var(--btn-bg, #333);
+            color: var(--btn-text, #fff);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.2s, opacity 0.2s;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .btn:hover:not(:disabled) {
+            opacity: 0.9;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn.submit {
+            background-color: var(--text-primary);
+            color: var(--bg-primary);
+            flex: 2;
+        }
+
+        /* Lives indicator */
+        .lives {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 24px;
+            letter-spacing: 8px;
+        }
+
+        /* Game over state */
+        .game-over-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .game-over-content {
+            background-color: var(--bg-primary);
+            border-radius: 12px;
+            padding: 32px 24px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        .game-over-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-primary);
+        }
+
+        .game-over-title.won { color: #4caf50; }
+        .game-over-title.lost { color: #f44336; }
+
+        .results-summary {
+            margin: 24px 0;
+            text-align: left;
+            background-color: var(--bg-secondary);
+            padding: 16px;
+            border-radius: 8px;
+        }
+
+        .results-summary p {
+            margin: 8px 0;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .share-button {
+            margin-top: 20px;
+            padding: 12px 24px;
+            background-color: var(--text-primary);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .share-button:hover {
+            opacity: 0.9;
+        }
+
+        .next-puzzle-button {
+            margin-top: 16px;
+            padding: 12px 24px;
+            background-color: var(--color-category-blue);
+            color: #333;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+
+        .next-puzzle-button:hover {
+            opacity: 0.9;
+        }
+
+        /* Dark theme overrides */
+        [data-theme="dark"] .tile {
+            --tile-bg: #4a4a4a;
+            --tile-hover-bg: #5a5a5a;
+            --tile-selected-bg: #666;
+            --text-inverted: #fff;
+        }
+
+        [data-theme="dark"] .btn {
+            --btn-bg: #ccc;
+            --btn-text: #000;
+        }
+
+        /* Responsive design */
+        @media (max-width: 480px) {
+            .connections-container {
+                padding: 12px;
+            }
+
+            .tile {
+                font-size: 12px;
+            }
+
+            .controls {
+                gap: 8px;
+            }
+
+            .btn {
+                padding: 8px 12px;
+                font-size: 12px;
+                min-width: 80px;
+            }
+        }
+
+        /* One away toast */
+        .one-away-toast {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #ffc107;
+            color: #333;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 14px;
+            z-index: 500;
+            animation: slideDown 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="connections-container">
+        <header id="header"></header>
+
+        <div class="puzzle-info">
+            <span id="puzzle-label">Puzzle <span id="current-puzzle">1</span> of <span id="total-puzzles">1</span></span>
+            <div style="margin-top: 8px;">
+                <button id="prev-puzzle" aria-label="Previous puzzle">←</button>
+                <button id="next-puzzle" aria-label="Next puzzle">→</button>
+            </div>
+        </div>
+
+        <div class="solved-groups" id="solved-groups"></div>
+
+        <div class="grid-container" id="grid"></div>
+
+        <div class="lives" id="lives">● ● ● ●</div>
+
+        <div class="controls">
+            <button class="btn" id="shuffle-btn">Shuffle</button>
+            <button class="btn" id="deselect-btn">Deselect All</button>
+            <button class="btn submit" id="submit-btn" disabled>Submit</button>
+        </div>
+    </div>
+
+    <script src="../../shared.js"></script>
+    <script>
+        'use strict';
+
+        // Game state
+        let gameState = {
+            currentPuzzleIndex: 0,
+            puzzles: [],
+            puzzle: null,
+            remaining: [],
+            solved: [],
+            selected: [],
+            lives: 4,
+            gameOver: false,
+            mistakes: 0,
+            solveOrder: []
+        };
+
+        const DIFFICULTY_COLORS = {
+            1: 'yellow',
+            2: 'green',
+            3: 'blue',
+            4: 'purple'
+        };
+
+        const EMOJI_COLORS = {
+            yellow: '🟨',
+            green: '🟩',
+            blue: '🟦',
+            purple: '🟪'
+        };
+
+        // ========================================================================
+        // INITIALIZATION
+        // ========================================================================
+
+        async function initGame() {
+            // Initialize theme
+            LawGames.initTheme();
+
+            // Add header
+            document.getElementById('header').appendChild(LawGames.createHeader('Connections', true));
+
+            // Load puzzles
+            try {
+                const data = await LawGames.loadJSON('data/crim/connections.json');
+                gameState.puzzles = data.puzzles;
+                document.getElementById('total-puzzles').textContent = gameState.puzzles.length;
+
+                // Try to load from URL or use first puzzle
+                const params = new URLSearchParams(window.location.search);
+                const puzzleId = parseInt(params.get('puzzle'));
+                if (puzzleId) {
+                    const idx = gameState.puzzles.findIndex(p => p.id === puzzleId);
+                    if (idx !== -1) gameState.currentPuzzleIndex = idx;
+                }
+
+                loadPuzzle();
+            } catch (error) {
+                console.error('Failed to load puzzles:', error);
+                document.getElementById('grid').innerHTML = '<p>Error loading puzzles. Please refresh.</p>';
+            }
+        }
+
+        // ========================================================================
+        // PUZZLE MANAGEMENT
+        // ========================================================================
+
+        function loadPuzzle() {
+            gameState.puzzle = gameState.puzzles[gameState.currentPuzzleIndex];
+            gameState.remaining = [];
+            gameState.solved = [];
+            gameState.selected = [];
+            gameState.lives = 4;
+            gameState.gameOver = false;
+            gameState.mistakes = 0;
+            gameState.solveOrder = [];
+
+            // Flatten and shuffle all items
+            gameState.puzzle.groups.forEach(group => {
+                group.items.forEach(item => {
+                    gameState.remaining.push({ text: item, groupId: gameState.puzzle.groups.indexOf(group) });
+                });
+            });
+            gameState.remaining = LawGames.shuffleArray(gameState.remaining);
+
+            document.getElementById('current-puzzle').textContent = gameState.currentPuzzleIndex + 1;
+            updateUI();
+        }
+
+        function prevPuzzle() {
+            if (gameState.currentPuzzleIndex > 0) {
+                gameState.currentPuzzleIndex--;
+                loadPuzzle();
+            }
+        }
+
+        function nextPuzzle() {
+            if (gameState.currentPuzzleIndex < gameState.puzzles.length - 1) {
+                gameState.currentPuzzleIndex++;
+                loadPuzzle();
+            }
+        }
+
+        // ========================================================================
+        // UI UPDATES
+        // ========================================================================
+
+        function updateUI() {
+            renderGrid();
+            renderSolvedGroups();
+            renderLives();
+            updateControlStates();
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('grid');
+            grid.innerHTML = '';
+
+            // Adjust grid class based on remaining tiles
+            const rowCount = Math.ceil(gameState.remaining.length / 4);
+            grid.className = `grid-container rows-${rowCount}`;
+
+            gameState.remaining.forEach(tile => {
+                const tileEl = document.createElement('div');
+                tileEl.className = 'tile';
+                if (gameState.selected.indexOf(tile) !== -1) {
+                    tileEl.classList.add('selected');
+                }
+                tileEl.textContent = tile.text;
+                tileEl.onclick = () => selectTile(tile, tileEl);
+                grid.appendChild(tileEl);
+            });
+        }
+
+        function renderSolvedGroups() {
+            const container = document.getElementById('solved-groups');
+            container.innerHTML = '';
+
+            // Sort by difficulty (1, 2, 3, 4)
+            const sorted = [...gameState.solved].sort((a, b) => a.difficulty - b.difficulty);
+
+            sorted.forEach((group, idx) => {
+                const bar = document.createElement('div');
+                bar.className = `group-bar ${DIFFICULTY_COLORS[group.difficulty]}`;
+                bar.style.animationDelay = (idx * 0.1) + 's';
+                bar.innerHTML = `<strong>${group.category}</strong><br><small>${group.items.join(', ')}</small>`;
+                container.appendChild(bar);
+            });
+        }
+
+        function renderLives() {
+            const livesEl = document.getElementById('lives');
+            let display = '';
+            for (let i = 0; i < 4; i++) {
+                display += i < gameState.lives ? '● ' : '○ ';
+            }
+            livesEl.textContent = display.trim();
+        }
+
+        function updateControlStates() {
+            document.getElementById('submit-btn').disabled = gameState.selected.length !== 4 || gameState.gameOver;
+            document.getElementById('prev-puzzle').disabled = gameState.currentPuzzleIndex === 0;
+            document.getElementById('next-puzzle').disabled = gameState.currentPuzzleIndex === gameState.puzzles.length - 1;
+        }
+
+        // ========================================================================
+        // GAME LOGIC
+        // ========================================================================
+
+        function selectTile(tile, tileEl) {
+            if (gameState.gameOver) return;
+
+            const idx = gameState.selected.indexOf(tile);
+            if (idx === -1 && gameState.selected.length < 4) {
+                gameState.selected.push(tile);
+                tileEl.classList.add('selected');
+            } else if (idx !== -1) {
+                gameState.selected.splice(idx, 1);
+                tileEl.classList.remove('selected');
+            }
+
+            updateControlStates();
+            checkOneAway();
+        }
+
+        function deselectAll() {
+            gameState.selected = [];
+            updateUI();
+        }
+
+        function shuffle() {
+            gameState.remaining = LawGames.shuffleArray(gameState.remaining);
+            renderGrid();
+
+            // Visual shuffle animation
+            const grid = document.getElementById('grid');
+            grid.style.opacity = '0.7';
+            setTimeout(() => grid.style.opacity = '1', 200);
+        }
+
+        function checkOneAway() {
+            if (gameState.selected.length !== 4) return;
+
+            const groupCounts = {};
+            gameState.selected.forEach(tile => {
+                const gid = tile.groupId;
+                groupCounts[gid] = (groupCounts[gid] || 0) + 1;
+            });
+
+            // Find if exactly 3 from one group
+            for (const [gid, count] of Object.entries(groupCounts)) {
+                if (count === 3) {
+                    const group = gameState.puzzle.groups[parseInt(gid)];
+                    const hasAllFour = group.items.every(item =>
+                        gameState.selected.some(t => t.text === item)
+                    );
+                    if (!hasAllFour) {
+                        LawGames.createToast('One away...', 1500);
+                        return;
+                    }
+                }
+            }
+        }
+
+        function submit() {
+            if (gameState.selected.length !== 4 || gameState.gameOver) return;
+
+            // Check if selected tiles form a valid group
+            const selectedGroupIds = [...new Set(gameState.selected.map(t => t.groupId))];
+            if (selectedGroupIds.length !== 1) {
+                // Wrong guess - loss
+                wrongGuess();
+                return;
+            }
+
+            const groupId = selectedGroupIds[0];
+            const group = gameState.puzzle.groups[groupId];
+
+            // Verify all 4 items belong to this group
+            const selectedTexts = new Set(gameState.selected.map(t => t.text));
+            const groupItems = new Set(group.items);
+            const match = Array.from(selectedTexts).every(text => groupItems.has(text));
+
+            if (!match) {
+                wrongGuess();
+                return;
+            }
+
+            // Correct guess
+            correctGuess(group, groupId);
+        }
+
+        function wrongGuess() {
+            // Shake animation
+            const tiles = document.querySelectorAll('.tile.selected');
+            tiles.forEach(tile => {
+                tile.classList.remove('selected');
+                tile.classList.add('animate-shake');
+                setTimeout(() => tile.classList.remove('animate-shake'), 400);
+            });
+
+            gameState.mistakes++;
+            gameState.lives--;
+            gameState.selected = [];
+            updateUI();
+
+            if (gameState.lives <= 0) {
+                endGame(false);
+            }
+        }
+
+        function correctGuess(group, groupId) {
+            // Bounce animation on selected tiles
+            const tiles = document.querySelectorAll('.tile.selected');
+            tiles.forEach(tile => {
+                tile.classList.add('animate-bounce');
+                setTimeout(() => tile.classList.remove('animate-bounce'), 600);
+            });
+
+            // Remove solved tiles from remaining
+            gameState.remaining = gameState.remaining.filter(t => t.groupId !== groupId);
+            gameState.solved.push(group);
+            gameState.solveOrder.push(group);
+            gameState.selected = [];
+
+            updateUI();
+
+            // Check if won
+            if (gameState.remaining.length === 0) {
+                setTimeout(() => endGame(true), 500);
+            } else if (gameState.solved.length === 3) {
+                // Auto-reveal last group
+                setTimeout(() => {
+                    const lastGroup = gameState.puzzle.groups.find(g => !gameState.solved.includes(g));
+                    gameState.remaining = [];
+                    gameState.solved.push(lastGroup);
+                    gameState.solveOrder.push(lastGroup);
+                    updateUI();
+                    setTimeout(() => endGame(true), 500);
+                }, 300);
+            }
+        }
+
+        // ========================================================================
+        // GAME END
+        // ========================================================================
+
+        function endGame(won) {
+            gameState.gameOver = true;
+
+            // Record stats
+            LawGames.recordGame('connections', {
+                won: won,
+                attempts: gameState.solveOrder.length,
+                score: won ? (4 - gameState.mistakes) * 25 : 0
+            });
+
+            // Mark puzzle as played
+            LawGames.markPuzzlePlayed('connections', gameState.puzzle.id);
+
+            // Show all groups
+            if (!won) {
+                gameState.puzzle.groups.forEach(group => {
+                    if (!gameState.solved.includes(group)) {
+                        gameState.solved.push(group);
+                    }
+                });
+            }
+
+            updateUI();
+            showGameOverScreen(won);
+        }
+
+        function showGameOverScreen(won) {
+            const overlay = document.createElement('div');
+            overlay.className = 'game-over-overlay';
+
+            const content = document.createElement('div');
+            content.className = 'game-over-content';
+
+            const title = document.createElement('div');
+            title.className = `game-over-title ${won ? 'won' : 'lost'}`;
+            title.textContent = won ? '🎉 You Won!' : '😢 Game Over';
+            content.appendChild(title);
+
+            // Results summary
+            const summary = document.createElement('div');
+            summary.className = 'results-summary';
+            summary.innerHTML = `
+                <p><strong>Groups Found:</strong> ${gameState.solveOrder.length}/4</p>
+                <p><strong>Mistakes:</strong> ${gameState.mistakes}/4</p>
+                <p><strong>Score:</strong> ${won ? (4 - gameState.mistakes) * 25 : 0} points</p>
+            `;
+            content.appendChild(summary);
+
+            // Share button
+            const shareBtn = document.createElement('button');
+            shareBtn.className = 'share-button';
+            shareBtn.textContent = 'Share Result';
+            shareBtn.onclick = () => shareResult();
+            content.appendChild(shareBtn);
+
+            // Next puzzle button
+            if (gameState.currentPuzzleIndex < gameState.puzzles.length - 1) {
+                const nextBtn = document.createElement('button');
+                nextBtn.className = 'next-puzzle-button';
+                nextBtn.textContent = 'Next Puzzle →';
+                nextBtn.onclick = () => {
+                    overlay.remove();
+                    nextPuzzle();
+                };
+                content.appendChild(nextBtn);
+            }
+
+            overlay.appendChild(content);
+            document.body.appendChild(overlay);
+        }
+
+        function shareResult() {
+            let shareText = '⚖️ Connections #' + gameState.puzzle.id + '\n';
+
+            // Build emoji grid
+            const groups = gameState.puzzle.groups;
+            const solved = gameState.solveOrder;
+
+            // Create map of group to when it was solved
+            const solveMap = {};
+            solved.forEach((group, idx) => {
+                const groupIdx = groups.indexOf(group);
+                solveMap[groupIdx] = idx;
+            });
+
+            // Build grid: each row is difficulty 1-4
+            // Emoji is colored by difficulty
+            const rows = [];
+            for (let i = 0; i < 4; i++) {
+                let row = '';
+                for (let j = 0; j < 4; j++) {
+                    const groupIdx = i * 4 + j;
+                    if (groupIdx < groups.length) {
+                        const group = groups[groupIdx];
+                        const color = DIFFICULTY_COLORS[group.difficulty];
+                        row += EMOJI_COLORS[color];
+                    }
+                }
+                if (row) rows.push(row);
+            }
+
+            // If not all solved, add mistake indicator
+            if (gameState.lives > 0 && gameState.lives < 4) {
+                const mistakesRow = '⬛'.repeat(4 - gameState.lives);
+                rows.push(mistakesRow);
+            }
+
+            shareText += rows.join('\n');
+            shareText += '\n\nlawgames.github.io';
+
+            LawGames.copyShareText(shareText, 'Copied to clipboard!');
+        }
+
+        // ========================================================================
+        // EVENT LISTENERS
+        // ========================================================================
+
+        document.getElementById('submit-btn').onclick = submit;
+        document.getElementById('deselect-btn').onclick = deselectAll;
+        document.getElementById('shuffle-btn').onclick = shuffle;
+        document.getElementById('prev-puzzle').onclick = prevPuzzle;
+        document.getElementById('next-puzzle').onclick = nextPuzzle;
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (gameState.gameOver) return;
+            if (e.key === 'Enter') submit();
+            if (e.key === 'Escape') deselectAll();
+        });
+
+        // Initialize on load
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initGame);
+        } else {
+            initGame();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort It Out - LawGames</title>
+    <link rel="stylesheet" href="../../theme.css">
+    <style>
+        :root {
+            --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.15);
+            --bucket-height: 60px;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #f0f4f8 100%);
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        .game-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Mode Selector Screen */
+        .mode-selector {
+            text-align: center;
+        }
+
+        .mode-selector h2 {
+            font-size: 1.5rem;
+            color: #1a1a1a;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .mode-selector p {
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .mode-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .mode-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: #4a90e2;
+        }
+
+        .mode-card h3 {
+            font-size: 1.25rem;
+            color: #1a1a1a;
+            margin: 0 0 0.75rem 0;
+            font-weight: 600;
+        }
+
+        .mode-card .card-count {
+            font-size: 0.95rem;
+            color: #666;
+            margin: 0;
+        }
+
+        .mode-card .card-count strong {
+            font-size: 1.5rem;
+            color: #4a90e2;
+            font-weight: 700;
+        }
+
+        /* Game View */
+        .game-view {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+        }
+
+        .game-view.active {
+            display: flex;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .game-stats {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .game-stats > div {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-weight: normal;
+            font-size: 0.9rem;
+        }
+
+        .stat-value {
+            color: #1a1a1a;
+            font-size: 1.3rem;
+        }
+
+        .stat-correct {
+            color: #27ae60;
+        }
+
+        .stat-incorrect {
+            color: #e74c3c;
+        }
+
+        .stat-streak {
+            color: #f39c12;
+        }
+
+        .progress-bar-container {
+            background: #e0e0e0;
+            border-radius: 8px;
+            height: 6px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            background: linear-gradient(90deg, #4a90e2 0%, #357abd 100%);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            font-size: 0.85rem;
+            color: #666;
+            text-align: center;
+            margin-top: 0.5rem;
+        }
+
+        .game-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        /* Statement Card */
+        .statement-card {
+            background: white;
+            border-radius: 16px;
+            padding: 3rem;
+            box-shadow: var(--card-shadow);
+            width: 100%;
+            max-width: 600px;
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .statement-card.correct {
+            background: #d4edda;
+            animation: cardFlash 0.6s ease;
+        }
+
+        .statement-card.incorrect {
+            animation: cardShake 0.4s ease;
+            background: #f8d7da;
+        }
+
+        .statement-card p {
+            font-size: 1.3rem;
+            color: #1a1a1a;
+            line-height: 1.6;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        @keyframes cardFlash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes cardShake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        @keyframes floatUp {
+            0% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-40px);
+            }
+        }
+
+        .feedback-float {
+            position: absolute;
+            font-weight: 700;
+            font-size: 1.5rem;
+            pointer-events: none;
+            animation: floatUp 1s ease-out forwards;
+        }
+
+        .feedback-float.correct {
+            color: #27ae60;
+        }
+
+        .feedback-float.incorrect {
+            color: #e74c3c;
+        }
+
+        .feedback-explanation {
+            font-size: 0.95rem;
+            color: #555;
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #4a90e2;
+            margin-top: 1rem;
+            min-height: 40px;
+            text-align: center;
+        }
+
+        /* Buckets */
+        .buckets {
+            display: flex;
+            gap: 1.5rem;
+            width: 100%;
+            max-width: 600px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .buckets.grid-2x2 {
+            max-width: 550px;
+            justify-content: center;
+        }
+
+        .bucket-btn {
+            flex: 1;
+            min-width: 140px;
+            padding: 1.5rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .bucket-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .bucket-btn:active {
+            transform: translateY(0);
+        }
+
+        .bucket-btn-1 {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+        }
+
+        .bucket-btn-2 {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+
+        .bucket-btn-3 {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        }
+
+        .bucket-btn-4 {
+            background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+        }
+
+        /* End Screen */
+        .end-screen {
+            display: none;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .end-screen.active {
+            display: block;
+        }
+
+        .end-screen h2 {
+            font-size: 2rem;
+            color: #1a1a1a;
+            margin-bottom: 2rem;
+            font-weight: 700;
+        }
+
+        .final-score {
+            font-size: 2.5rem;
+            color: #4a90e2;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .final-percentage {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        .end-stats {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .end-stats > div {
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .end-stats > div:nth-child(odd) {
+            border-right: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+        }
+
+        @media (max-width: 500px) {
+            .end-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .end-stats > div {
+                border-right: none;
+            }
+
+            .end-stats > div:nth-child(odd) {
+                border-right: none;
+            }
+        }
+
+        .end-stats h3 {
+            font-size: 0.85rem;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0 0 0.5rem 0;
+            font-weight: 600;
+        }
+
+        .end-stats .value {
+            font-size: 1.8rem;
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+
+        .mistakes-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--card-shadow);
+            text-align: left;
+        }
+
+        .mistakes-section h3 {
+            font-size: 1.2rem;
+            color: #1a1a1a;
+            margin: 0 0 1.5rem 0;
+            font-weight: 600;
+        }
+
+        .mistake-item {
+            padding: 1.5rem;
+            background: #fef5f5;
+            border-left: 4px solid #e74c3c;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .mistake-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .mistake-statement {
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 0 0 0.75rem 0;
+            font-size: 0.95rem;
+        }
+
+        .mistake-answer {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .mistake-answer strong {
+            color: #27ae60;
+        }
+
+        .mistake-explanation {
+            font-size: 0.9rem;
+            color: #555;
+            margin: 0;
+            font-style: italic;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #4a90e2 0%, #357abd 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+        }
+
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #1a1a1a;
+        }
+
+        .btn-secondary:hover {
+            background: #d0d0d0;
+            transform: translateY(-2px);
+        }
+
+        .btn-share {
+            background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+            color: white;
+        }
+
+        .btn-share:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(243, 156, 18, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .game-container {
+                padding: 1rem;
+            }
+
+            .statement-card {
+                padding: 2rem;
+                min-height: 160px;
+            }
+
+            .statement-card p {
+                font-size: 1.1rem;
+            }
+
+            .bucket-btn {
+                min-width: 120px;
+                padding: 1.25rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .game-stats {
+                font-size: 0.9rem;
+                gap: 1rem;
+            }
+
+            .end-screen {
+                margin: 0 1rem;
+            }
+
+            .modes-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* Timer (optional, small) */
+        .timer {
+            font-size: 0.85rem;
+            color: #999;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <div id="header"></div>
+
+        <!-- Mode Selector -->
+        <div class="mode-selector" id="modeSelector">
+            <h2>Choose a Mode</h2>
+            <p>Test your knowledge of criminal law concepts</p>
+            <div class="modes-grid" id="modesGrid"></div>
+        </div>
+
+        <!-- Game View -->
+        <div class="game-view" id="gameView">
+            <div class="game-header">
+                <div class="game-stats">
+                    <div>
+                        <span class="stat-label">Correct:</span>
+                        <span class="stat-value stat-correct" id="statCorrect">0</span>
+                    </div>
+                    <div>
+                        <span class="stat-label">Incorrect:</span>
+                        <span class="stat-value stat-incorrect" id="statIncorrect">0</span>
+                    </div>
+                    <div>
+                        <span class="stat-label">Streak:</span>
+                        <span class="stat-value stat-streak" id="statStreak">🔥 0</span>
+                    </div>
+                </div>
+                <div class="timer" id="timer"></div>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p class="progress-text" id="progressText">Card 1 of 20</p>
+
+            <div class="game-content">
+                <div class="statement-card" id="statementCard">
+                    <p id="statementText"></p>
+                </div>
+
+                <div class="buckets" id="bucketsContainer"></div>
+            </div>
+        </div>
+
+        <!-- End Screen -->
+        <div class="end-screen" id="endScreen">
+            <h2>Game Complete</h2>
+            <div class="final-score" id="finalScore">24/30</div>
+            <div class="final-percentage" id="finalPercentage">80% Correct</div>
+
+            <div class="end-stats">
+                <div>
+                    <h3>Time</h3>
+                    <div class="value" id="finalTime">2:30</div>
+                </div>
+                <div>
+                    <h3>Best Streak</h3>
+                    <div class="value" id="finalStreak">🔥 12</div>
+                </div>
+            </div>
+
+            <div id="mistakesContainer" class="mistakes-section" style="display: none;">
+                <h3>Mistakes to Review</h3>
+                <div id="mistakesList"></div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" id="playAgainBtn">Play Again</button>
+                <button class="btn btn-secondary" id="tryAnotherModeBtn">Try Another Mode</button>
+                <button class="btn btn-share" id="shareBtn">Share Score</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../shared.js"></script>
+    <script>
+        // ============================================================================
+        // SORT IT OUT GAME
+        // ============================================================================
+
+        class SortItOutGame {
+            constructor() {
+                this.gameData = null;
+                this.currentMode = null;
+                this.cards = [];
+                this.currentCardIndex = 0;
+                this.correct = 0;
+                this.incorrect = 0;
+                this.currentStreak = 0;
+                this.bestStreak = 0;
+                this.mistakes = [];
+                this.startTime = null;
+                this.endTime = null;
+                this.canAnswer = true;
+
+                this.init();
+            }
+
+            async init() {
+                // Load game data
+                try {
+                    const response = await fetch('../../data/crim/sort.json');
+                    this.gameData = await response.json();
+                } catch (error) {
+                    console.error('Failed to load game data:', error);
+                    alert('Failed to load game data. Please refresh the page.');
+                    return;
+                }
+
+                // Create header
+                document.getElementById('header').innerHTML = LawGames.createHeader('Sort It Out', true);
+
+                // Render mode selector
+                this.renderModeSelector();
+
+                // Setup event listeners
+                this.setupEventListeners();
+
+                // Start timer
+                this.startTimer();
+            }
+
+            renderModeSelector() {
+                const grid = document.getElementById('modesGrid');
+                grid.innerHTML = '';
+
+                this.gameData.modes.forEach(mode => {
+                    const card = document.createElement('div');
+                    card.className = 'mode-card';
+                    card.innerHTML = `
+                        <h3>${mode.title}</h3>
+                        <p class="card-count"><strong>${mode.pairs.length}</strong> cards</p>
+                    `;
+                    card.addEventListener('click', () => this.startGame(mode));
+                    grid.appendChild(card);
+                });
+            }
+
+            startGame(mode) {
+                this.currentMode = mode;
+                this.cards = this.shuffleArray([...mode.pairs]);
+                this.currentCardIndex = 0;
+                this.correct = 0;
+                this.incorrect = 0;
+                this.currentStreak = 0;
+                this.bestStreak = 0;
+                this.mistakes = [];
+                this.canAnswer = true;
+                this.startTime = Date.now();
+
+                // Show game view
+                document.getElementById('modeSelector').style.display = 'none';
+                document.getElementById('gameView').classList.add('active');
+                document.getElementById('endScreen').classList.remove('active');
+
+                this.renderBuckets();
+                this.showCard();
+            }
+
+            renderBuckets() {
+                const container = document.getElementById('bucketsContainer');
+                container.innerHTML = '';
+                container.className = 'buckets';
+
+                // Add grid-2x2 class if 4 buckets
+                if (this.currentMode.buckets.length === 4) {
+                    container.classList.add('grid-2x2');
+                }
+
+                this.currentMode.buckets.forEach((bucket, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = `bucket-btn bucket-btn-${index + 1}`;
+                    btn.textContent = bucket;
+                    btn.addEventListener('click', () => this.answerCard(bucket));
+                    container.appendChild(btn);
+                });
+            }
+
+            showCard() {
+                if (this.currentCardIndex >= this.cards.length) {
+                    this.endGame();
+                    return;
+                }
+
+                const card = this.cards[this.currentCardIndex];
+                document.getElementById('statementText').textContent = card.statement;
+                document.getElementById('statementCard').className = 'statement-card';
+
+                // Update progress
+                const progress = ((this.currentCardIndex) / this.cards.length) * 100;
+                document.getElementById('progressBar').style.width = progress + '%';
+                document.getElementById('progressText').textContent =
+                    `Card ${this.currentCardIndex + 1} of ${this.cards.length}`;
+
+                this.updateStats();
+                this.canAnswer = true;
+            }
+
+            answerCard(selectedBucket) {
+                if (!this.canAnswer) return;
+                this.canAnswer = false;
+
+                const card = this.cards[this.currentCardIndex];
+                const isCorrect = selectedBucket === card.answer;
+
+                if (isCorrect) {
+                    this.handleCorrectAnswer(card);
+                } else {
+                    this.handleIncorrectAnswer(card);
+                }
+            }
+
+            handleCorrectAnswer(card) {
+                this.correct++;
+                this.currentStreak++;
+                if (this.currentStreak > this.bestStreak) {
+                    this.bestStreak = this.currentStreak;
+                }
+
+                // Visual feedback
+                const statementCard = document.getElementById('statementCard');
+                statementCard.classList.add('correct');
+
+                // Float up "+1"
+                const feedback = document.createElement('div');
+                feedback.className = 'feedback-float correct';
+                feedback.textContent = '+1';
+                statementCard.appendChild(feedback);
+
+                // Move to next card after brief delay
+                setTimeout(() => {
+                    this.currentCardIndex++;
+                    this.showCard();
+                }, 600);
+            }
+
+            handleIncorrectAnswer(card) {
+                this.incorrect++;
+                this.currentStreak = 0;
+
+                this.mistakes.push({
+                    statement: card.statement,
+                    correctAnswer: card.answer,
+                    explanation: card.explanation
+                });
+
+                // Visual feedback
+                const statementCard = document.getElementById('statementCard');
+                statementCard.classList.add('incorrect');
+
+                // Float up "X"
+                const feedback = document.createElement('div');
+                feedback.className = 'feedback-float incorrect';
+                feedback.textContent = '✗';
+                statementCard.appendChild(feedback);
+
+                // Show correct answer and explanation
+                setTimeout(() => {
+                    const explanation = document.createElement('div');
+                    explanation.className = 'feedback-explanation';
+                    explanation.innerHTML = `<strong>→ ${card.answer}</strong><br>${card.explanation}`;
+                    statementCard.appendChild(explanation);
+
+                    // Move to next card after showing explanation
+                    setTimeout(() => {
+                        this.currentCardIndex++;
+                        this.showCard();
+                    }, 2000);
+                }, 400);
+            }
+
+            updateStats() {
+                document.getElementById('statCorrect').textContent = this.correct;
+                document.getElementById('statIncorrect').textContent = this.incorrect;
+                document.getElementById('statStreak').textContent = `🔥 ${this.currentStreak}`;
+            }
+
+            endGame() {
+                this.endTime = Date.now();
+
+                // Hide game view
+                document.getElementById('gameView').classList.remove('active');
+                document.getElementById('endScreen').classList.add('active');
+
+                // Populate end screen
+                const totalCards = this.cards.length;
+                const percentage = Math.round((this.correct / totalCards) * 100);
+
+                document.getElementById('finalScore').textContent = `${this.correct}/${totalCards}`;
+                document.getElementById('finalPercentage').textContent = `${percentage}% Correct`;
+
+                // Time
+                const seconds = Math.round((this.endTime - this.startTime) / 1000);
+                const minutes = Math.floor(seconds / 60);
+                const secs = seconds % 60;
+                const timeStr = `${minutes}:${secs.toString().padStart(2, '0')}`;
+                document.getElementById('finalTime').textContent = timeStr;
+
+                // Streak
+                document.getElementById('finalStreak').textContent = `🔥 ${this.bestStreak}`;
+
+                // Mistakes
+                if (this.mistakes.length > 0) {
+                    const mistakesContainer = document.getElementById('mistakesContainer');
+                    const mistakesList = document.getElementById('mistakesList');
+                    mistakesList.innerHTML = '';
+
+                    this.mistakes.forEach(mistake => {
+                        const item = document.createElement('div');
+                        item.className = 'mistake-item';
+                        item.innerHTML = `
+                            <div class="mistake-statement">${mistake.statement}</div>
+                            <div class="mistake-answer">Correct answer: <strong>${mistake.correctAnswer}</strong></div>
+                            <div class="mistake-explanation">"${mistake.explanation}"</div>
+                        `;
+                        mistakesList.appendChild(item);
+                    });
+
+                    mistakesContainer.style.display = 'block';
+                } else {
+                    document.getElementById('mistakesContainer').style.display = 'none';
+                }
+
+                // Record game stats
+                LawGames.recordGame('sort', {
+                    mode: this.currentMode.id,
+                    total: totalCards,
+                    correct: this.correct,
+                    percentage: percentage,
+                    streak: this.bestStreak,
+                    time: seconds
+                });
+            }
+
+            setupEventListeners() {
+                // Play Again
+                document.getElementById('playAgainBtn').addEventListener('click', () => {
+                    this.startGame(this.currentMode);
+                });
+
+                // Try Another Mode
+                document.getElementById('tryAnotherModeBtn').addEventListener('click', () => {
+                    document.getElementById('modeSelector').style.display = 'block';
+                    document.getElementById('endScreen').classList.remove('active');
+                    document.getElementById('gameView').classList.remove('active');
+                    this.renderModeSelector();
+                });
+
+                // Share
+                document.getElementById('shareBtn').addEventListener('click', () => {
+                    this.shareScore();
+                });
+
+                // Keyboard shortcuts for 2-bucket modes
+                document.addEventListener('keydown', (e) => {
+                    if (!document.getElementById('gameView').classList.contains('active')) return;
+                    if (!this.canAnswer) return;
+
+                    if (this.currentMode.buckets.length === 2) {
+                        if (e.key === 'ArrowLeft' || e.key === '1') {
+                            this.answerCard(this.currentMode.buckets[0]);
+                        } else if (e.key === 'ArrowRight' || e.key === '2') {
+                            this.answerCard(this.currentMode.buckets[1]);
+                        }
+                    }
+                });
+            }
+
+            shareScore() {
+                const totalCards = this.cards.length;
+                const percentage = Math.round((this.correct / totalCards) * 100);
+
+                const shareText = `⚖️ Sort It Out — ${this.currentMode.title}\n` +
+                    `${this.correct}/${totalCards} (${percentage}%) | 🔥 Best streak: ${this.bestStreak}\n` +
+                    `lawgames.github.io`;
+
+                if (navigator.share) {
+                    navigator.share({
+                        title: 'Sort It Out',
+                        text: shareText
+                    }).catch(() => {
+                        this.copyToClipboard(shareText);
+                    });
+                } else {
+                    this.copyToClipboard(shareText);
+                }
+            }
+
+            copyToClipboard(text) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Score copied to clipboard!');
+                });
+            }
+
+            shuffleArray(array) {
+                for (let i = array.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [array[i], array[j]] = [array[j], array[i]];
+                }
+                return array;
+            }
+
+            startTimer() {
+                const timerEl = document.getElementById('timer');
+                let seconds = 0;
+
+                setInterval(() => {
+                    if (!document.getElementById('gameView').classList.contains('active')) return;
+
+                    seconds++;
+                    const mins = Math.floor(seconds / 60);
+                    const secs = seconds % 60;
+                    timerEl.textContent = `${mins}:${secs.toString().padStart(2, '0')}`;
+                }, 1000);
+            }
+        }
+
+        // Initialize game when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            new SortItOutGame();
+        });
+    </script>
+</body>
+</html>
