@@ -119,46 +119,112 @@
   --breakpoint-xl: 1280px;
 }
 
-/* DARK MODE THEME */
+/* DARK MODE THEME — deep navy with high contrast text */
 [data-theme="dark"] {
-  /* Background & Text */
-  --color-bg-primary: #0f172a;
-  --color-bg-secondary: #1a254a;
-  --color-bg-tertiary: #253567;
-  --color-text-primary: #f5f5f5;
-  --color-text-secondary: #b0b0b0;
-  --color-text-tertiary: #808080;
+  --color-bg-primary: #111827;
+  --color-bg-secondary: #1f2937;
+  --color-bg-tertiary: #374151;
+  --color-text-primary: #f9fafb;
+  --color-text-secondary: #d1d5db;
+  --color-text-tertiary: #9ca3af;
 
-  /* Borders & Dividers */
-  --color-border: #2a3a5a;
-  --color-border-subtle: #1a254a;
+  --color-border: #4b5563;
+  --color-border-subtle: #374151;
 
-  /* Game Category Colors (maintained) */
-  --color-category-yellow: #F9DF6D;
-  --color-category-green: #A0C35A;
-  --color-category-blue: #B0C4EF;
-  --color-category-purple: #BA81C5;
+  --color-category-yellow: #FDE68A;
+  --color-category-green: #86EFAC;
+  --color-category-blue: #93C5FD;
+  --color-category-purple: #C4B5FD;
 
-  /* Subject Accent Colors (maintained) */
-  --color-subject-crim: #E85A54;
-  --color-subject-conlaw: #6B9FD9;
-  --color-subject-torts: #66D9A8;
+  --color-subject-crim: #FCA5A5;
+  --color-subject-conlaw: #93C5FD;
+  --color-subject-torts: #6EE7B7;
 
-  /* Feedback Colors (adjusted for contrast) */
-  --color-correct: #81C784;
-  --color-wrong: #EF5350;
-  --color-partial: #FFD86F;
+  --color-correct: #86EFAC;
+  --color-wrong: #FCA5A5;
+  --color-partial: #FDE68A;
 
-  /* Interactive */
-  --color-link: #8DBDFF;
-  --color-link-hover: #AECCFF;
-  --color-focus-ring: #6B9FD9;
+  --color-link: #93C5FD;
+  --color-link-hover: #BFDBFE;
+  --color-focus-ring: #60A5FA;
 
-  /* Shadow (darker) */
-  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
-  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.7);
+}
+
+/* VIVID THEME — bold, saturated, high-energy */
+[data-theme="vivid"] {
+  --color-bg-primary: #fafbff;
+  --color-bg-secondary: #eef2ff;
+  --color-bg-tertiary: #e0e7ff;
+  --color-text-primary: #1e1b4b;
+  --color-text-secondary: #3730a3;
+  --color-text-tertiary: #6366f1;
+
+  --color-border: #c7d2fe;
+  --color-border-subtle: #e0e7ff;
+
+  --color-category-yellow: #FACC15;
+  --color-category-green: #22C55E;
+  --color-category-blue: #3B82F6;
+  --color-category-purple: #A855F7;
+
+  --color-subject-crim: #EF4444;
+  --color-subject-conlaw: #2563EB;
+  --color-subject-torts: #059669;
+
+  --color-correct: #16A34A;
+  --color-wrong: #DC2626;
+  --color-partial: #D97706;
+
+  --color-link: #4F46E5;
+  --color-link-hover: #4338CA;
+  --color-focus-ring: #818CF8;
+
+  --shadow-sm: 0 1px 3px rgba(79, 70, 229, 0.1);
+  --shadow-md: 0 4px 12px rgba(79, 70, 229, 0.12);
+  --shadow-lg: 0 8px 24px rgba(79, 70, 229, 0.15);
+  --shadow-xl: 0 16px 48px rgba(79, 70, 229, 0.18);
+}
+
+/* RETRO THEME — warm sepia, vintage law library feel */
+[data-theme="retro"] {
+  --color-bg-primary: #fdf6e3;
+  --color-bg-secondary: #f5e6c8;
+  --color-bg-tertiary: #eddbb5;
+  --color-text-primary: #3c2415;
+  --color-text-secondary: #6b4c30;
+  --color-text-tertiary: #8c7356;
+
+  --color-border: #d4b896;
+  --color-border-subtle: #e8d5b8;
+
+  --color-category-yellow: #E6B422;
+  --color-category-green: #5D8C3E;
+  --color-category-blue: #4A7CA8;
+  --color-category-purple: #8B5E8B;
+
+  --color-subject-crim: #B03030;
+  --color-subject-conlaw: #2B5278;
+  --color-subject-torts: #3D7A4F;
+
+  --color-correct: #4A7C3F;
+  --color-wrong: #B03030;
+  --color-partial: #C4922A;
+
+  --color-link: #6B3A2A;
+  --color-link-hover: #4A2518;
+  --color-focus-ring: #C4922A;
+
+  --font-serif: 'Georgia', 'Palatino', 'Times New Roman', serif;
+  --font-sans: 'Georgia', 'Palatino', 'Times New Roman', serif;
+
+  --shadow-sm: 0 1px 3px rgba(60, 36, 21, 0.1);
+  --shadow-md: 0 4px 12px rgba(60, 36, 21, 0.12);
+  --shadow-lg: 0 8px 24px rgba(60, 36, 21, 0.15);
+  --shadow-xl: 0 16px 48px rgba(60, 36, 21, 0.18);
 }
 
 /* ============================================================================
@@ -1343,7 +1409,13 @@ label {
     --color-border: #999999;
   }
   [data-theme="dark"] {
-    --color-border: #666666;
+    --color-border: #888888;
+  }
+  [data-theme="vivid"] {
+    --color-border: #6366f1;
+  }
+  [data-theme="retro"] {
+    --color-border: #8c7356;
   }
 }
 

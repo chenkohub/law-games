@@ -12,8 +12,9 @@
         }
 
         body {
-            background-color: #0f172a;
-            color: #e2e8f0;
+            margin: 0;
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             line-height: 1.6;
             min-height: 100vh;
@@ -36,7 +37,7 @@
         }
 
         .subtitle {
-            color: #94a3b8;
+            color: var(--color-text-secondary);
             font-size: 0.95rem;
         }
 
@@ -68,7 +69,7 @@
             background: none;
             border: none;
             border-bottom: 3px solid transparent;
-            color: #94a3b8;
+            color: var(--color-text-secondary);
             cursor: pointer;
             font-size: 0.95rem;
             transition: all 0.3s;
@@ -80,21 +81,21 @@
         }
 
         .tab-btn:hover {
-            color: #e2e8f0;
+            color: var(--color-text-primary);
         }
 
         input[type="text"],
         select {
             padding: 0.75rem 1rem;
-            background-color: #1e293b;
-            border: 1px solid #334155;
+            background-color: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
             border-radius: 0.5rem;
-            color: #e2e8f0;
+            color: var(--color-text-primary);
             font-size: 0.95rem;
         }
 
         input[type="text"]::placeholder {
-            color: #64748b;
+            color: var(--color-text-tertiary);
         }
 
         input[type="text"]:focus,
@@ -140,8 +141,8 @@
         }
 
         .case-card {
-            background-color: #1e293b;
-            border: 1px solid #334155;
+            background-color: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
             border-radius: 0.75rem;
             padding: 1.5rem;
             cursor: pointer;
@@ -155,7 +156,7 @@
 
         .case-card.selected {
             border-color: #f97316;
-            background-color: #1e293b;
+            background-color: var(--color-bg-secondary);
             box-shadow: 0 0 0 2px #f97316;
         }
 
@@ -168,8 +169,8 @@
 
         .case-topic {
             display: inline-block;
-            background-color: #334155;
-            color: #cbd5e1;
+            background-color: var(--color-bg-tertiary);
+            color: var(--color-text-primary);
             padding: 0.25rem 0.75rem;
             border-radius: 0.25rem;
             font-size: 0.75rem;
@@ -179,24 +180,24 @@
         }
 
         .case-rule {
-            color: #cbd5e1;
+            color: var(--color-text-primary);
             font-size: 0.9rem;
             margin-bottom: 1rem;
             line-height: 1.5;
         }
 
         .case-rank {
-            color: #64748b;
+            color: var(--color-text-tertiary);
             font-size: 0.8rem;
         }
 
         .case-details {
             display: none;
-            background-color: #0f172a;
+            background-color: var(--color-bg-primary);
             border-radius: 0.75rem;
             padding: 1.5rem;
             margin-top: 1rem;
-            border: 1px solid #334155;
+            border: 1px solid var(--color-border);
         }
 
         .case-details.show {
@@ -217,13 +218,13 @@
         }
 
         .detail-content {
-            color: #cbd5e1;
+            color: var(--color-text-primary);
             line-height: 1.6;
         }
 
         .quiz-mode {
-            background-color: #1e293b;
-            border: 1px solid #334155;
+            background-color: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
             border-radius: 0.75rem;
             padding: 2rem;
             margin-bottom: 2rem;
@@ -242,7 +243,7 @@
         }
 
         .quiz-answer {
-            background-color: #0f172a;
+            background-color: var(--color-bg-primary);
             border: 2px solid #f97316;
             border-radius: 0.5rem;
             padding: 1.5rem;
@@ -264,15 +265,15 @@
         .comparison-table {
             width: 100%;
             border-collapse: collapse;
-            background-color: #1e293b;
-            border: 1px solid #334155;
+            background-color: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
             border-radius: 0.75rem;
             overflow: hidden;
             margin-bottom: 2rem;
         }
 
         .comparison-table thead {
-            background-color: #334155;
+            background-color: var(--color-bg-tertiary);
         }
 
         .comparison-table th {
@@ -285,8 +286,8 @@
 
         .comparison-table td {
             padding: 1rem;
-            border-bottom: 1px solid #334155;
-            color: #cbd5e1;
+            border-bottom: 1px solid var(--color-border);
+            color: var(--color-text-primary);
         }
 
         .comparison-table tr:last-child td {
@@ -294,7 +295,7 @@
         }
 
         .comparison-table tbody tr:hover {
-            background-color: #0f172a;
+            background-color: var(--color-bg-primary);
         }
 
         .similarity {
@@ -312,7 +313,7 @@
         }
 
         .quick-ref-item {
-            background-color: #1e293b;
+            background-color: var(--color-bg-secondary);
             border-left: 3px solid #f97316;
             padding: 1rem;
             margin-bottom: 0.75rem;
@@ -326,13 +327,13 @@
         }
 
         .quick-ref-rule {
-            color: #cbd5e1;
+            color: var(--color-text-primary);
             font-size: 0.95rem;
         }
 
         .topic-cluster {
-            background-color: #1e293b;
-            border: 1px solid #334155;
+            background-color: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
             border-radius: 0.75rem;
             padding: 1.5rem;
             margin-bottom: 1.5rem;
@@ -352,8 +353,8 @@
         }
 
         .cluster-case {
-            background-color: #0f172a;
-            border: 1px solid #334155;
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
             border-radius: 0.5rem;
             padding: 1rem;
             cursor: pointer;
@@ -372,7 +373,7 @@
         }
 
         .cluster-case-rule {
-            color: #cbd5e1;
+            color: var(--color-text-primary);
             font-size: 0.85rem;
             line-height: 1.4;
         }
@@ -386,10 +387,10 @@
 
         .preset-btn {
             padding: 1rem;
-            background-color: #1e293b;
-            border: 2px solid #334155;
+            background-color: var(--color-bg-secondary);
+            border: 2px solid var(--color-border);
             border-radius: 0.5rem;
-            color: #e2e8f0;
+            color: var(--color-text-primary);
             cursor: pointer;
             font-weight: 600;
             transition: all 0.3s;
@@ -397,18 +398,18 @@
 
         .preset-btn:hover {
             border-color: #f97316;
-            background-color: #334155;
+            background-color: var(--color-bg-tertiary);
         }
 
         .section-divider {
-            border-top: 1px solid #334155;
+            border-top: 1px solid var(--color-border);
             margin: 2rem 0;
         }
 
         .empty-state {
             text-align: center;
             padding: 3rem 1rem;
-            color: #64748b;
+            color: var(--color-text-tertiary);
         }
 
         .empty-state-icon {
@@ -469,6 +470,8 @@
 
             .comparison-table {
                 font-size: 0.85rem;
+                overflow-x: auto;
+                display: block;
             }
 
             .comparison-table th,
@@ -480,9 +483,10 @@
         .no-results {
             text-align: center;
             padding: 2rem;
-            color: #64748b;
+            color: var(--color-text-tertiary);
         }
     </style>
+    <link rel="stylesheet" href="../theme.css">
 </head>
 <body>
     <div class="container">
@@ -543,7 +547,7 @@
 
             <h2 style="margin-bottom: 1rem; color: #f97316;">Custom Comparison</h2>
             <div class="controls">
-                <p style="color: #94a3b8; margin-bottom: 1rem;">Select 2-3 cases to compare side-by-side:</p>
+                <p style="color: var(--color-text-secondary); margin-bottom: 1rem;">Select 2-3 cases to compare side-by-side:</p>
                 <div id="comparisonCheckboxes" class="checkbox-group"></div>
                 <button onclick="performCustomComparison()">Compare Selected Cases</button>
             </div>
@@ -563,7 +567,7 @@
 
         <!-- QUICK REFERENCE TAB -->
         <div id="quick-ref" class="tab-content">
-            <p style="color: #94a3b8; margin-bottom: 1.5rem;">One-liner rules for rapid review:</p>
+            <p style="color: var(--color-text-secondary); margin-bottom: 1.5rem;">One-liner rules for rapid review:</p>
             <ul id="quickRefList" class="quick-ref-list"></ul>
         </div>
 
@@ -1226,7 +1230,7 @@
                         const modal = document.createElement('div');
                         modal.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.7);display:flex;align-items:center;justify-content:center;z-index:1000;';
                         const modalContent = document.createElement('div');
-                        modalContent.style.cssText = 'background:#1e293b;border:1px solid #f97316;border-radius:1rem;padding:2rem;max-width:600px;max-height:80vh;overflow-y:auto;';
+                        modalContent.style.cssText = 'background: var(--color-bg-secondary);border:1px solid #f97316;border-radius:1rem;padding:2rem;max-width:600px;max-height:80vh;overflow-y:auto;';
                         modalContent.innerHTML = card.innerHTML;
                         modal.appendChild(modalContent);
                         modal.addEventListener('click', (e) => {
@@ -1243,5 +1247,7 @@
         // Initialize on load
         init();
     </script>
+    <script src="../shared.js"></script>
+    <script src="../navbar.js"></script>
 </body>
 </html>

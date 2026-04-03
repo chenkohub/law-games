@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Criminal Law Study Hub — BU Law JD2960</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#C4302B">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
     <link rel="stylesheet" href="theme.css">
     <style>
         body {
@@ -33,7 +38,7 @@
         .theme-toggle:hover { background: var(--color-bg-tertiary); box-shadow: var(--shadow-sm); }
 
         /* Nav Tabs */
-        .nav-tabs { display: flex; justify-content: center; gap: var(--spacing-xs); padding: var(--spacing-md) var(--spacing-lg); background: var(--color-bg-secondary); border-bottom: 1px solid var(--color-border); position: sticky; top: 0; z-index: 100; }
+        .nav-tabs { display: flex; justify-content: center; gap: var(--spacing-xs); padding: var(--spacing-md) var(--spacing-lg); background: var(--color-bg-secondary); border-bottom: 1px solid var(--color-border); position: sticky; top: 46px; z-index: 100; }
         .nav-tab { padding: var(--spacing-sm) var(--spacing-lg); border-radius: 24px; border: 2px solid transparent; background: transparent; font-size: var(--font-size-sm); font-weight: var(--font-weight-semibold); cursor: pointer; color: var(--color-text-secondary); transition: all 0.2s ease; font-family: var(--font-sans); display: flex; align-items: center; gap: var(--spacing-sm); }
         .nav-tab:hover { background: var(--color-bg-tertiary); color: var(--color-text-primary); }
         .nav-tab.active { border-color: var(--color-subject-crim); background: var(--color-subject-crim); color: white; }
@@ -189,7 +194,7 @@
 <body>
     <!-- Hero -->
     <section class="hero">
-        <div class="hero-controls">
+        <div class="hero-controls" style="display:none;">
             <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">🌙</button>
         </div>
         <div class="hero-container">
@@ -297,6 +302,7 @@
     </footer>
 
     <script src="shared.js"></script>
+    <script src="navbar.js"></script>
     <script>
     (function() {
         'use strict';
@@ -385,9 +391,14 @@
         }
 
         // ===== THEME =====
+        var THEME_ICONS = { light: '🌙', dark: '☀️', vivid: '🎨', retro: '📜' };
         function updateThemeToggle() {
             var btn = document.getElementById('theme-toggle');
-            btn.textContent = LawGames.getCurrentTheme() === 'dark' ? '☀️' : '🌙';
+            if (!btn) return;
+            var cur = LawGames.getCurrentTheme();
+            var themes = LawGames.THEMES || ['light', 'dark', 'vivid', 'retro'];
+            var nextIdx = (themes.indexOf(cur) + 1) % themes.length;
+            btn.textContent = THEME_ICONS[themes[nextIdx]] || '🌙';
         }
         function setupThemeToggle() {
             document.getElementById('theme-toggle').addEventListener('click', function() {
@@ -493,6 +504,16 @@
         // Go
         init();
     })();
+    </script>
+    <script>
+        // Register service worker for offline PWA support
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('./sw.js').catch(function(err) {
+                    console.log('SW registration failed:', err);
+                });
+            });
+        }
     </script>
 </body>
 </html>

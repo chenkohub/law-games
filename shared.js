@@ -23,12 +23,18 @@ window.LawGames = window.LawGames || {};
   };
 
   /**
-   * Toggle between light and dark theme
+   * Available themes in cycle order
+   */
+  LawGames.THEMES = ['light', 'dark', 'vivid', 'retro'];
+
+  /**
+   * Cycle to the next theme
    * Saves preference to localStorage
    */
   LawGames.toggleTheme = function() {
     const current = document.documentElement.getAttribute('data-theme') || 'light';
-    const next = current === 'light' ? 'dark' : 'light';
+    const idx = LawGames.THEMES.indexOf(current);
+    const next = LawGames.THEMES[(idx + 1) % LawGames.THEMES.length];
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('lawgames-theme', next);
   };
@@ -437,17 +443,16 @@ window.LawGames = window.LawGames || {};
 
   /**
    * Get the correct base path for the site
-   * Handles both local dev and GitHub Pages subdirectory
+   * Handles GitHub Pages, local dev, and Tauri webview
    * @returns {string} base path (ends with /)
    */
   LawGames.getBasePath = function() {
-    // Check if we're on GitHub Pages (path includes /law-games or similar)
     const path = window.location.pathname;
     if (path.includes('/law-games/')) {
-      // Extract the subdirectory path
       const match = path.match(/^(\/[^/]+\/law-games\/)/);
       return match ? match[1] : '/law-games/';
     }
+
     // Local development or root deployment
     return '/';
   };
@@ -472,56 +477,20 @@ window.LawGames = window.LawGames || {};
    * @returns {HTMLElement} header DOM element
    */
   LawGames.createHeader = function(title, showBack) {
-    showBack = showBack !== false; // default true
-
+    // Back button and theme toggle are now handled by navbar.js
+    // This function just creates a simple title bar for the game
     const header = document.createElement('header');
     header.className = 'lawgames-header';
     header.style.cssText = [
-      'position: sticky',
-      'top: 0',
-      'background-color: var(--bg-primary, #ffffff)',
-      'border-bottom: 1px solid var(--border-color, #e0e0e0)',
-      'padding: 12px 16px',
+      'background-color: var(--bg-primary, var(--color-bg-primary, #ffffff))',
+      'border-bottom: 1px solid var(--border-color, var(--color-border, #e0e0e0))',
+      'padding: 10px 16px',
       'display: flex',
       'align-items: center',
-      'justify-content: space-between',
-      'z-index: 100',
+      'justify-content: center',
+      'z-index: 90',
       'gap: 12px'
     ].join(';');
-
-    // Left section: back button and title
-    const leftSection = document.createElement('div');
-    leftSection.style.cssText = [
-      'display: flex',
-      'align-items: center',
-      'gap: 12px',
-      'flex: 1'
-    ].join(';');
-
-    if (showBack) {
-      const backButton = document.createElement('a');
-      backButton.href = LawGames.getResourceUrl('index.html');
-      backButton.className = 'lawgames-back-button';
-      backButton.textContent = '←';
-      backButton.style.cssText = [
-        'font-size: 20px',
-        'text-decoration: none',
-        'color: var(--text-primary, #000000)',
-        'cursor: pointer',
-        'padding: 4px 8px',
-        'border-radius: 4px',
-        'transition: background-color 0.2s'
-      ].join(';');
-
-      backButton.onmouseover = function() {
-        this.style.backgroundColor = 'var(--hover-bg, #f0f0f0)';
-      };
-      backButton.onmouseout = function() {
-        this.style.backgroundColor = 'transparent';
-      };
-
-      leftSection.appendChild(backButton);
-    }
 
     const titleEl = document.createElement('h1');
     titleEl.textContent = title;
@@ -529,42 +498,10 @@ window.LawGames = window.LawGames || {};
       'margin: 0',
       'font-size: 20px',
       'font-weight: 600',
-      'color: var(--text-primary, #000000)'
+      'color: var(--text-primary, var(--color-text-primary, #000000))'
     ].join(';');
 
-    leftSection.appendChild(titleEl);
-    header.appendChild(leftSection);
-
-    // Right section: theme toggle
-    const themeButton = document.createElement('button');
-    themeButton.className = 'lawgames-theme-toggle';
-    themeButton.setAttribute('aria-label', 'Toggle theme');
-    themeButton.textContent = LawGames.getCurrentTheme() === 'dark' ? '☀️' : '🌙';
-    themeButton.style.cssText = [
-      'background: none',
-      'border: 1px solid var(--border-color, #e0e0e0)',
-      'padding: 6px 10px',
-      'border-radius: 4px',
-      'cursor: pointer',
-      'font-size: 16px',
-      'transition: background-color 0.2s',
-      'color: var(--text-primary, #000000)'
-    ].join(';');
-
-    themeButton.onmouseover = function() {
-      this.style.backgroundColor = 'var(--hover-bg, #f0f0f0)';
-    };
-    themeButton.onmouseout = function() {
-      this.style.backgroundColor = 'transparent';
-    };
-
-    themeButton.onclick = function() {
-      LawGames.toggleTheme();
-      themeButton.textContent = LawGames.getCurrentTheme() === 'dark' ? '☀️' : '🌙';
-    };
-
-    header.appendChild(themeButton);
-
+    header.appendChild(titleEl);
     return header;
   };
 

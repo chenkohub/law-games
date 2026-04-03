@@ -12,8 +12,8 @@
         }
 
         body {
-            background: #0f172a;
-            color: #e2e8f0;
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             line-height: 1.6;
             padding: 16px;
@@ -40,19 +40,19 @@
         }
 
         .subtitle {
-            color: #94a3b8;
+            color: var(--color-text-secondary);
             font-size: 16px;
             margin-bottom: 24px;
         }
 
         .hero-message {
-            background: #1e293b;
+            background: var(--color-bg-secondary);
             border-left: 4px solid #8b5cf6;
             padding: 16px;
             border-radius: 6px;
             margin-bottom: 32px;
             font-size: 14px;
-            color: #cbd5e1;
+            color: var(--color-text-primary);
         }
 
         .mode-selector {
@@ -65,8 +65,8 @@
 
         .mode-btn {
             padding: 12px 24px;
-            background: #1e293b;
-            color: #e2e8f0;
+            background: var(--color-bg-secondary);
+            color: var(--color-text-primary);
             border: 2px solid #475569;
             border-radius: 6px;
             cursor: pointer;
@@ -83,7 +83,7 @@
         .mode-btn.active {
             background: #8b5cf6;
             border-color: #8b5cf6;
-            color: #0f172a;
+            color: var(--color-text-primary);
         }
 
         .unit-selector {
@@ -95,7 +95,7 @@
 
         .unit-btn {
             padding: 16px;
-            background: #1e293b;
+            background: var(--color-bg-secondary);
             border: 2px solid #475569;
             border-radius: 6px;
             cursor: pointer;
@@ -105,13 +105,13 @@
 
         .unit-btn:hover {
             border-color: #8b5cf6;
-            background: #1e293b;
+            background: var(--color-bg-secondary);
         }
 
         .unit-btn.selected {
             background: #8b5cf6;
             border-color: #8b5cf6;
-            color: #0f172a;
+            color: var(--color-text-primary);
         }
 
         .unit-btn-title {
@@ -133,7 +133,7 @@
         }
 
         .quiz-header {
-            background: #1e293b;
+            background: var(--color-bg-secondary);
             padding: 24px;
             border-radius: 8px;
             margin-bottom: 24px;
@@ -162,11 +162,11 @@
         }
 
         .progress-item label {
-            color: #94a3b8;
+            color: var(--color-text-secondary);
         }
 
         .question-card {
-            background: #1e293b;
+            background: var(--color-bg-secondary);
             border: 2px solid #475569;
             border-radius: 8px;
             padding: 24px;
@@ -180,7 +180,7 @@
 
         .question-number {
             font-size: 12px;
-            color: #94a3b8;
+            color: var(--color-text-secondary);
             text-transform: uppercase;
             letter-spacing: 0.5px;
             margin-bottom: 8px;
@@ -190,7 +190,7 @@
             font-size: 16px;
             font-weight: 500;
             margin-bottom: 20px;
-            color: #e2e8f0;
+            color: var(--color-text-primary);
         }
 
         .answer-options {
@@ -201,7 +201,7 @@
 
         .answer-option {
             padding: 12px 16px;
-            background: #0f172a;
+            background: var(--color-bg-primary);
             border: 2px solid #475569;
             border-radius: 6px;
             cursor: pointer;
@@ -212,13 +212,13 @@
 
         .answer-option:hover {
             border-color: #8b5cf6;
-            background: #1e293b;
+            background: var(--color-bg-secondary);
         }
 
         .answer-option.selected {
             background: #8b5cf6;
             border-color: #8b5cf6;
-            color: #0f172a;
+            color: var(--color-text-primary);
             font-weight: 500;
         }
 
@@ -278,7 +278,7 @@
         .btn {
             padding: 12px 24px;
             background: #8b5cf6;
-            color: #0f172a;
+            color: var(--color-text-primary);
             border: none;
             border-radius: 6px;
             cursor: pointer;
@@ -306,7 +306,7 @@
 
         .btn-secondary:hover {
             background: #8b5cf6;
-            color: #0f172a;
+            color: var(--color-text-primary);
         }
 
         .results-container {
@@ -318,7 +318,7 @@
         }
 
         .results-card {
-            background: #1e293b;
+            background: var(--color-bg-secondary);
             border-radius: 8px;
             padding: 24px;
             margin-bottom: 24px;
@@ -340,13 +340,13 @@
 
         .score-message {
             font-size: 16px;
-            color: #cbd5e1;
+            color: var(--color-text-primary);
             margin-bottom: 24px;
             line-height: 1.6;
         }
 
         .knowledge-gaps {
-            background: #0f172a;
+            background: var(--color-bg-primary);
             padding: 16px;
             border-radius: 6px;
             margin-top: 16px;
@@ -382,12 +382,12 @@
         }
 
         .empty-state {
-            background: #1e293b;
+            background: var(--color-bg-secondary);
             border: 2px dashed #475569;
             border-radius: 8px;
             padding: 40px;
             text-align: center;
-            color: #94a3b8;
+            color: var(--color-text-secondary);
         }
 
         .empty-state-icon {
@@ -451,6 +451,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../theme.css">
 </head>
 <body>
     <div class="container">
@@ -1675,5 +1676,7 @@
         // Start the app
         init();
     </script>
+    <script src="../shared.js"></script>
+    <script src="../navbar.js"></script>
 </body>
 </html>

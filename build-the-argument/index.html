@@ -811,9 +811,350 @@
             </div>
         </div>
     </div>
-
     <script src="../../shared.js"></script>
+    <script src="../../navbar.js"></script>
     <script>
+        var ARGUMENTS_DATA = {
+  "scenarios": [
+    {
+      "id": 1,
+      "fact_pattern": "Dave stabbed Victor during a bar fight after Victor shoved him following an insult to Dave's wife. Victor died on the way to the hospital after a 40-minute ambulance delay.",
+      "side": "Prosecution",
+      "charge": "Second-Degree Murder",
+      "correct_blocks": [
+        {
+          "type": "issue",
+          "text": "Whether Dave is guilty of second-degree murder—an unlawful killing with malice aforethought, but lacking willfulness, deliberation, and premeditation."
+        },
+        {
+          "type": "rule",
+          "text": "Under common law, second-degree murder requires malice aforethought but not the elements of first-degree murder. The four forms of malice are: (1) intent to kill, (2) intent to inflict grievous bodily injury, (3) depraved heart murder, or (4) felony murder."
+        },
+        {
+          "type": "rule",
+          "text": "Malice is presumed when a defendant intentionally uses a deadly weapon and directs it at a vital area of the body, absent evidence to the contrary."
+        },
+        {
+          "type": "application",
+          "text": "Dave intentionally pulled out a knife and stabbed Victor in the chest—a vital area. This demonstrates intent to either kill or inflict grievous bodily injury, satisfying malice aforethought."
+        },
+        {
+          "type": "application",
+          "text": "Dave's conduct cannot be reduced to negligent homicide or involuntary manslaughter because he acted with conscious intent, not mere recklessness or negligence."
+        },
+        {
+          "type": "application",
+          "text": "While Dave may argue he lacked premeditation (the shove occurred only moments before the stabbing), he clearly possessed malice, making second-degree murder the appropriate charge even if first-degree murder fails."
+        },
+        {
+          "type": "conclusion",
+          "text": "Dave is guilty of second-degree murder. His intentional use of a deadly weapon on a vital area establishes malice aforethought. The state need not prove premeditation and deliberation for this conviction."
+        }
+      ],
+      "decoy_blocks": [
+        {
+          "type": "rule",
+          "text": "Involuntary manslaughter requires gross negligence or recklessness, not intentional conduct. Therefore, Dave's deliberate stabbing cannot be charged as involuntary manslaughter."
+        },
+        {
+          "type": "application",
+          "text": "Since Dave had time to think (even briefly) between the shove and the stabbing, he must have premeditated, making first-degree murder the only proper charge."
+        },
+        {
+          "type": "rule",
+          "text": "Heat of passion is a valid defense to murder, reducing it to manslaughter. Dave's rage after Victor's shove negates his criminal responsibility entirely."
+        },
+        {
+          "type": "application",
+          "text": "The ambulance delay was the true cause of Victor's death, not Dave's stabbing. Without this intervening cause, Dave would be guilty of only assault, not homicide."
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "fact_pattern": "Carol, a bank teller, gradually skimmed money from dormant customer accounts over six months, stealing $12,000 total. She intended to 'borrow' the funds and repay them but never did.",
+      "side": "Prosecution",
+      "charge": "Embezzlement",
+      "correct_blocks": [
+        {
+          "type": "issue",
+          "text": "Whether Carol is guilty of embezzlement—the intentional conversion of property by one in lawful possession and entrusted with that property."
+        },
+        {
+          "type": "rule",
+          "text": "Embezzlement requires: (1) lawful possession of another's property, (2) conversion of that property to the defendant's own use, and (3) specific intent to permanently deprive the owner of the property or its use."
+        },
+        {
+          "type": "rule",
+          "text": "A fiduciary or person in a position of trust, such as a bank employee, has a legal duty to act in the owner's interest. Any use of the property contrary to that duty constitutes conversion."
+        },
+        {
+          "type": "application",
+          "text": "As a bank teller, Carol had lawful possession of the funds through her employment. She was entrusted with the bank's and customers' money as part of her job duties."
+        },
+        {
+          "type": "application",
+          "text": "Carol's gradual skimming of funds over six months—totaling $12,000—constitutes conversion. She used the funds for her own purposes rather than for the bank's or customers' benefit."
+        },
+        {
+          "type": "application",
+          "text": "Carol's intent is demonstrated by her pattern of repeated, systematic theft. Even if she subjectively intended to repay the money, the objective facts show she took and used the funds without authority."
+        },
+        {
+          "type": "conclusion",
+          "text": "Carol is guilty of embezzlement. Her position as a bank teller, combined with her deliberate conversion of funds and failure to repay, satisfies all elements of the crime."
+        }
+      ],
+      "decoy_blocks": [
+        {
+          "type": "rule",
+          "text": "Larceny requires a trespassory taking, meaning the original transfer of possession must be without the owner's consent. Since the bank gave Carol possession, no larceny occurred."
+        },
+        {
+          "type": "application",
+          "text": "Carol's intent to repay the funds means she lacked specific intent to permanently deprive the bank. Therefore, she cannot be convicted of any theft crime."
+        },
+        {
+          "type": "rule",
+          "text": "False pretenses requires that the defendant obtain both title and possession through fraud. Carol merely used funds already in her possession, so false pretenses does not apply."
+        },
+        {
+          "type": "application",
+          "text": "Since Carol is only a bank employee and not an owner, she had no duty to repay customer accounts. The customers' funds are entirely the bank's responsibility."
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "fact_pattern": "Marcus was driving 65 mph in a 25 mph school zone where children were visibly playing on a nearby lawn. A child suddenly ran into the street, and Marcus hit the child, causing fatal internal injuries.",
+      "side": "Prosecution",
+      "charge": "Involuntary Manslaughter",
+      "correct_blocks": [
+        {
+          "type": "issue",
+          "text": "Whether Marcus is guilty of involuntary manslaughter—an unlawful killing caused by reckless conduct or gross negligence without intent to kill."
+        },
+        {
+          "type": "rule",
+          "text": "Involuntary manslaughter under common law requires either recklessness (conscious disregard of a substantial and unjustifiable risk) or gross negligence (failure to perceive an extreme risk)."
+        },
+        {
+          "type": "rule",
+          "text": "Recklessness is established when the defendant acts with conscious awareness of a substantial risk and consciously disregards that risk. The greater the risk and the weaker the justification, the more likely the conduct is reckless."
+        },
+        {
+          "type": "application",
+          "text": "Marcus drove 2.6 times the posted speed limit (65 mph vs. 25 mph) in a school zone where children were visibly playing. Marcus consciously disregarded this obvious and substantial risk to child safety."
+        },
+        {
+          "type": "application",
+          "text": "The justification for Marcus's speeding was minimal or non-existent. There is no emergency indicated; Marcus was simply prioritizing speed over safety in a zone designated for children."
+        },
+        {
+          "type": "application",
+          "text": "The child's sudden entry into the street, while an intervening cause, does not break the chain of proximate causation. Children entering streets in school zones are foreseeable, and drivers must account for this risk."
+        },
+        {
+          "type": "conclusion",
+          "text": "Marcus is guilty of involuntary manslaughter. His grossly negligent and reckless conduct in a school zone directly caused the child's death. The conscious disregard for an obvious risk satisfies the mens rea requirement."
+        }
+      ],
+      "decoy_blocks": [
+        {
+          "type": "rule",
+          "text": "Negligence alone, even gross negligence, is insufficient for murder under the MPC. Only recklessness satisfies the MPC standard for involuntary manslaughter."
+        },
+        {
+          "type": "application",
+          "text": "The child's decision to run into the street was a superceding intervening cause that breaks the chain of causation. Marcus is not responsible for the child's own reckless action."
+        },
+        {
+          "type": "rule",
+          "text": "Driving a car at any speed is a lawful activity. Without proving Marcus intentionally harmed the child, no criminal liability can attach."
+        },
+        {
+          "type": "application",
+          "text": "Marcus's minor marijuana presence in his bloodstream negates any finding of conscious disregard because his reaction time was normal and he was not visibly impaired."
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "fact_pattern": "Dana robbed Eddie at knifepoint in an upstairs bedroom. As Dana fled with Eddie's wallet, Eddie chased Dana into the street where Eddie was struck and killed by a passing car.",
+      "side": "Prosecution",
+      "charge": "Felony Murder",
+      "correct_blocks": [
+        {
+          "type": "issue",
+          "text": "Whether Dana is guilty of felony murder—murder committed during the commission or attempted commission of a dangerous felony."
+        },
+        {
+          "type": "rule",
+          "text": "Felony murder applies when a death results during the commission or attempted commission of a dangerous felony. The four limitations are: (1) the felony must be inherently dangerous, (2) the death must occur within the res gestae of the felony, (3) the underlying felony must not merge with the homicide, and (4) the defendant must have agency over the person killed."
+        },
+        {
+          "type": "rule",
+          "text": "Robbery—taking property by force or threat of force—is an inherently dangerous felony because it by definition creates a substantial risk of death or serious bodily injury."
+        },
+        {
+          "type": "application",
+          "text": "Dana committed robbery at knifepoint, taking Eddie's wallet by threat of force. This satisfies the inherent danger requirement because robbery always involves force or threat."
+        },
+        {
+          "type": "rule",
+          "text": "Under the temporary safety rule, the felony is not complete until the defendant reaches a place of temporary safety. Eddie's death occurred while Dana was still in flight from the robbery, within the res gestae of the crime."
+        },
+        {
+          "type": "application",
+          "text": "Dana was fleeing the house with Eddie's wallet when struck by the car. This is within the temporal and geographical proximity of the robbery. The robbery had not concluded; Dana had not yet reached safety."
+        },
+        {
+          "type": "application",
+          "text": "The underlying felony (robbery) has an independent felonious purpose—to steal Eddie's wallet. The death is incidental to this purpose, not a separate assault. The merger doctrine does not apply."
+        },
+        {
+          "type": "conclusion",
+          "text": "Dana is guilty of felony murder. The crime of robbery is inherently dangerous, the death occurred within the res gestae of the robbery, the underlying felony does not merge, and the defendant committed the underlying felony. All elements are satisfied."
+        }
+      ],
+      "decoy_blocks": [
+        {
+          "type": "rule",
+          "text": "Under the agency rule, felony murder only applies to killings directly caused by the defendant or a co-felon. Third-party killings (by the car driver) cannot support felony murder liability."
+        },
+        {
+          "type": "application",
+          "text": "Dana did not kill Eddie; a car driver did. Since the driver is not Dana's agent or co-felon, Dana cannot be liable for felony murder under the agency rule."
+        },
+        {
+          "type": "rule",
+          "text": "Once Dana reached the street and was no longer in the house, the robbery was complete and the res gestae ended. Any death after this point is not felony murder."
+        },
+        {
+          "type": "application",
+          "text": "Eddie's decision to chase Dana was an intervening cause that breaks the chain of causation. Dana is not responsible for consequences of Eddie's own reckless action."
+        },
+        {
+          "type": "application",
+          "text": "Since the murder charge is based on a robbery, and robbery is an assaultive felony, the merger doctrine applies. The robbery merges into the homicide, and felony murder cannot be charged."
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "fact_pattern": "Alex hosted a house party with drugs and alcohol. Ben, heavily intoxicated, beat Chris severely in a fight. Alex saw the beating but did nothing to intervene. Chris later died from his injuries, which were fatal due to a rare heart condition.",
+      "side": "Prosecution",
+      "charge": "Involuntary Manslaughter (via omission)",
+      "correct_blocks": [
+        {
+          "type": "issue",
+          "text": "Whether Alex is guilty of involuntary manslaughter based on a failure to act (omission), when Alex had a legal duty to act and failed to prevent Chris's death."
+        },
+        {
+          "type": "rule",
+          "text": "An omission can constitute actus reus if a legal duty to act exists. Five categories of legal duty are recognized: (1) special relationship, (2) contractual duty, (3) statutory duty, (4) creation of the risk, and (5) voluntary assumption of care."
+        },
+        {
+          "type": "rule",
+          "text": "A property owner or person in control of premises may have a duty to prevent harm to persons on the premises, similar to a business owner's duty to invitees or patrons."
+        },
+        {
+          "type": "application",
+          "text": "Alex hosted the party and had control over the premises. By serving alcohol and permitting drug use, Alex created the dangerous conditions that led to the fight between Ben and Chris."
+        },
+        {
+          "type": "rule",
+          "text": "A person who creates a risk has a legal duty to mitigate or prevent harm resulting from that risk. Alex's creation of the dangerous environment (intoxication, drugs) triggered a duty to prevent foreseeable harm."
+        },
+        {
+          "type": "application",
+          "text": "Alex witnessed the beating and was therefore aware of the substantial risk of death to Chris. By failing to intervene or call for help, Alex consciously disregarded this risk—establishing recklessness."
+        },
+        {
+          "type": "application",
+          "text": "Chris's rare heart condition does not break causation. Under the 'thin skull' or 'take your victim as found' principle, Alex must accept Chris's vulnerability. The beating was the proximate cause regardless of the underlying condition."
+        },
+        {
+          "type": "conclusion",
+          "text": "Alex is guilty of involuntary manslaughter. Alex had a legal duty based on creation of risk and control of premises, consciously disregarded a substantial risk to Chris's life by failing to act, and this recklessness directly caused Chris's death."
+        }
+      ],
+      "decoy_blocks": [
+        {
+          "type": "rule",
+          "text": "Under Beardsley, a mere social relationship as host and guest creates no legal duty. The fight was between two unrelated adults, not Alex's responsibility."
+        },
+        {
+          "type": "application",
+          "text": "Since Alex did not start the fight, Alex has no liability for injuries resulting from the fight. Only the person who initiated the violence (Ben) is criminally responsible."
+        },
+        {
+          "type": "rule",
+          "text": "Even if a duty existed, Chris's rare and undiagnosed heart condition is an intervening cause that breaks the chain of proximate causation."
+        },
+        {
+          "type": "application",
+          "text": "Because Alex did not intend for Chris to be beaten, Alex lacks the mens rea for any crime. Criminal liability requires intent or willfulness."
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "fact_pattern": "Mia borrowed her neighbor Tom's expensive watch, falsely telling him she needed it for a formal event. Instead, Mia pawned the watch and kept the money. Tom expected to get the watch back.",
+      "side": "Prosecution",
+      "charge": "Larceny by Trick",
+      "correct_blocks": [
+        {
+          "type": "issue",
+          "text": "Whether Mia is guilty of larceny by trick—obtaining possession of another's property through fraudulent misrepresentation with intent to permanently deprive the owner."
+        },
+        {
+          "type": "rule",
+          "text": "Larceny by trick requires: (1) obtaining possession (but not title) of another's property through fraudulent deception or artifice, and (2) intent to permanently deprive the owner of the property."
+        },
+        {
+          "type": "rule",
+          "text": "The distinction from false pretenses is critical: larceny by trick involves fraud that obtains possession only; false pretenses involves fraud that obtains both title and possession. In larceny by trick, the owner retains title but loses possession."
+        },
+        {
+          "type": "application",
+          "text": "Mia made a false statement to Tom—that she needed the watch for a formal event—to induce Tom to give her the watch. This is fraudulent deception."
+        },
+        {
+          "type": "application",
+          "text": "Tom loaned the watch to Mia and expected to receive it back. Tom never intended to transfer title to Mia; he only transferred possession for temporary use. Tom retained ownership."
+        },
+        {
+          "type": "application",
+          "text": "Mia's conversion of the watch by pawning it and keeping the money demonstrates her intent to permanently deprive Tom of the property. She had no intention of returning the watch or its proceeds to Tom."
+        },
+        {
+          "type": "conclusion",
+          "text": "Mia is guilty of larceny by trick. She obtained possession through fraud, Tom retained title, and she converted the watch with intent to permanently deprive Tom. All elements are satisfied."
+        }
+      ],
+      "decoy_blocks": [
+        {
+          "type": "rule",
+          "text": "This is false pretenses because Mia obtained possession of property owned by Tom through false representation. Larceny by trick does not apply when the owner retains title."
+        },
+        {
+          "type": "rule",
+          "text": "Since Tom voluntarily handed over the watch (even under false pretenses), no trespassory taking occurred. Therefore, no larceny of any kind is possible."
+        },
+        {
+          "type": "application",
+          "text": "Mia's status as a neighbor with whom Tom had a lending relationship means the transaction is civil, not criminal. Failure to return borrowed property is breach of contract, not theft."
+        },
+        {
+          "type": "rule",
+          "text": "Larceny requires an intent to permanently deprive the owner of the specific item. Since Mia pawned the watch and it is still in the world (with the pawn shop), no permanent deprivation occurred."
+        }
+      ]
+    }
+  ]
+};
+
         // ========== GAME STATE MANAGER ==========
         window.gameState = {
             currentScenario: null,
@@ -834,7 +1175,7 @@
             },
 
             loadScenarios: function() {
-                LawGames.loadJSON('data/crim/arguments.json').then((data) => {
+                Promise.resolve(ARGUMENTS_DATA).then((data) => {
                     this.allScenarios = data.scenarios;
                     this.renderScenarioSelection();
                 }).catch((err) => {

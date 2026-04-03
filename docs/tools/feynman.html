@@ -12,8 +12,8 @@
         }
 
         body {
-            background-color: #0f172a;
-            color: #e2e8f0;
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
             line-height: 1.6;
             padding: 16px;
@@ -40,22 +40,22 @@
 
         .subtitle {
             font-size: 14px;
-            color: #94a3b8;
+            color: var(--color-text-secondary);
             margin-bottom: 8px;
         }
 
         .tagline {
             font-size: 12px;
-            color: #64748b;
+            color: var(--color-text-tertiary);
             font-style: italic;
         }
 
         .control-panel {
-            background-color: #1e293b;
+            background-color: var(--color-bg-secondary);
             border-radius: 8px;
             padding: 20px;
             margin-bottom: 24px;
-            border: 1px solid #334155;
+            border: 1px solid var(--color-border);
         }
 
         .control-row {
@@ -73,15 +73,15 @@
         label {
             font-size: 14px;
             font-weight: 600;
-            color: #cbd5e1;
+            color: var(--color-text-primary);
         }
 
         select, button {
             padding: 10px 16px;
             border-radius: 6px;
-            border: 1px solid #334155;
-            background-color: #0f172a;
-            color: #e2e8f0;
+            border: 1px solid var(--color-border);
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
             font-size: 14px;
             cursor: pointer;
             transition: all 0.3s ease;
@@ -106,7 +106,7 @@
         .btn-primary {
             background-color: #ec4899;
             border-color: #ec4899;
-            color: #0f172a;
+            color: var(--color-text-primary);
         }
 
         .btn-primary:hover {
@@ -127,7 +127,7 @@
         .btn-success {
             background-color: #10b981;
             border-color: #10b981;
-            color: #0f172a;
+            color: var(--color-text-primary);
         }
 
         .btn-success:hover {
@@ -148,15 +148,15 @@
         }
 
         .stat {
-            background-color: #0f172a;
-            border: 1px solid #334155;
+            background-color: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
             border-radius: 6px;
             padding: 10px 16px;
             font-size: 13px;
         }
 
         .stat-label {
-            color: #94a3b8;
+            color: var(--color-text-secondary);
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.5px;
@@ -171,11 +171,11 @@
         }
 
         .prompt-card {
-            background-color: #1e293b;
+            background-color: var(--color-bg-secondary);
             border-radius: 8px;
             padding: 24px;
             margin-bottom: 24px;
-            border: 1px solid #334155;
+            border: 1px solid var(--color-border);
         }
 
         .prompt-header {
@@ -188,7 +188,7 @@
         }
 
         .prompt-topic {
-            background-color: #0f172a;
+            background-color: var(--color-bg-primary);
             color: #ec4899;
             padding: 4px 12px;
             border-radius: 20px;
@@ -205,7 +205,7 @@
             letter-spacing: 0.5px;
             padding: 4px 12px;
             border-radius: 20px;
-            background-color: #0f172a;
+            background-color: var(--color-bg-primary);
         }
 
         .difficulty-easy {
@@ -224,14 +224,14 @@
             font-size: 18px;
             font-weight: 600;
             margin-bottom: 20px;
-            color: #f1f5f9;
+            color: var(--color-text-primary);
             line-height: 1.5;
         }
 
         .prompt-counter {
             font-size: 12px;
-            color: #64748b;
-            background-color: #0f172a;
+            color: var(--color-text-tertiary);
+            background-color: var(--color-bg-primary);
             padding: 4px 12px;
             border-radius: 20px;
         }
@@ -241,9 +241,9 @@
             min-height: 200px;
             padding: 16px;
             border-radius: 6px;
-            border: 1px solid #334155;
-            background-color: #0f172a;
-            color: #e2e8f0;
+            border: 1px solid var(--color-border);
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
             font-family: inherit;
             font-size: 14px;
             resize: vertical;
@@ -258,7 +258,7 @@
 
         .word-count {
             font-size: 12px;
-            color: #64748b;
+            color: var(--color-text-tertiary);
             margin-bottom: 16px;
             text-align: right;
         }
@@ -296,11 +296,11 @@
         .assessment-btn.selected {
             background-color: #ec4899;
             border-color: #ec4899;
-            color: #0f172a;
+            color: var(--color-text-primary);
         }
 
         .explanation-reveal {
-            background-color: #0f172a;
+            background-color: var(--color-bg-primary);
             border-left: 3px solid #ec4899;
             padding: 16px;
             border-radius: 6px;
@@ -332,7 +332,7 @@
         .explanation-text {
             font-size: 14px;
             line-height: 1.6;
-            color: #cbd5e1;
+            color: var(--color-text-primary);
             margin-bottom: 12px;
         }
 
@@ -347,7 +347,7 @@
             align-items: flex-start;
             gap: 12px;
             padding: 8px 0;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid var(--color-border);
             font-size: 13px;
         }
 
@@ -359,9 +359,9 @@
             width: 20px;
             height: 20px;
             min-width: 20px;
-            border: 2px solid #334155;
+            border: 2px solid var(--color-border);
             border-radius: 4px;
-            background-color: #0f172a;
+            background-color: var(--color-bg-primary);
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -381,14 +381,14 @@
 
         .checkbox.checked::after {
             content: '✓';
-            color: #0f172a;
+            color: var(--color-text-primary);
             font-weight: 700;
             font-size: 12px;
         }
 
         .checklist-text {
             flex: 1;
-            color: #cbd5e1;
+            color: var(--color-text-primary);
         }
 
         .action-buttons {
@@ -421,13 +421,13 @@
         }
 
         .modal-content {
-            background-color: #1e293b;
+            background-color: var(--color-bg-secondary);
             border-radius: 8px;
             padding: 24px;
             max-width: 600px;
             max-height: 80vh;
             overflow-y: auto;
-            border: 1px solid #334155;
+            border: 1px solid var(--color-border);
         }
 
         .modal-header {
@@ -438,7 +438,7 @@
         }
 
         .progress-container {
-            background-color: #0f172a;
+            background-color: var(--color-bg-primary);
             border-radius: 6px;
             padding: 16px;
             margin-bottom: 12px;
@@ -449,7 +449,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 10px 0;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid var(--color-border);
             font-size: 13px;
         }
 
@@ -458,7 +458,7 @@
         }
 
         .progress-label {
-            color: #cbd5e1;
+            color: var(--color-text-primary);
         }
 
         .progress-stat {
@@ -469,7 +469,7 @@
         .empty-state {
             text-align: center;
             padding: 40px 20px;
-            color: #64748b;
+            color: var(--color-text-tertiary);
         }
 
         .empty-state-icon {
@@ -484,11 +484,11 @@
 
         .empty-state-subtext {
             font-size: 13px;
-            color: #475569;
+            color: var(--color-text-tertiary);
         }
 
         .section-divider {
-            background-color: #334155;
+            background-color: var(--color-bg-tertiary);
             height: 1px;
             margin: 24px 0;
         }
@@ -531,6 +531,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../theme.css">
 </head>
 <body>
     <div class="container">
@@ -1633,7 +1634,7 @@
                 <div class="explanation-section">
                     <div class="explanation-title">Common Gaps (Things Students Forget)</div>
                     <div class="explanation-text">
-                        <ul style="margin-left: 20px; color: #cbd5e1;">
+                        <ul style="margin-left: 20px; color: var(--color-text-primary);">
                             ${commonGapsHTML}
                         </ul>
                     </div>
@@ -1747,5 +1748,7 @@
 
         document.addEventListener('DOMContentLoaded', initApp);
     </script>
+    <script src="../shared.js"></script>
+    <script src="../navbar.js"></script>
 </body>
 </html>

@@ -12,9 +12,10 @@
         }
 
         body {
+            margin: 0;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-            background-color: #0f172a;
-            color: #e2e8f0;
+            background-color: var(--color-bg-primary);
+            color: var(--color-text-primary);
             line-height: 1.6;
         }
 
@@ -40,7 +41,7 @@
         }
 
         .subtitle {
-            color: #94a3b8;
+            color: var(--color-text-secondary);
             font-size: 1.1rem;
         }
 
@@ -53,8 +54,8 @@
         }
 
         .exam-card {
-            background: #1e293b;
-            border: 2px solid #334155;
+            background: var(--color-bg-secondary);
+            border: 2px solid var(--color-border);
             border-radius: 8px;
             padding: 30px;
             cursor: pointer;
@@ -75,7 +76,7 @@
         }
 
         .exam-info {
-            color: #cbd5e1;
+            color: var(--color-text-primary);
             margin-bottom: 20px;
             font-size: 0.95rem;
         }
@@ -108,7 +109,7 @@
             align-items: center;
             margin-bottom: 30px;
             padding: 20px;
-            background: #1e293b;
+            background: var(--color-bg-secondary);
             border-radius: 8px;
             flex-wrap: wrap;
             gap: 20px;
@@ -143,7 +144,7 @@
         .timer-btn {
             padding: 8px 16px;
             background: #334155;
-            color: #e2e8f0;
+            color: var(--color-text-primary);
             border: none;
             border-radius: 4px;
             cursor: pointer;
@@ -188,8 +189,8 @@
         }
 
         .question-panel, .answer-panel {
-            background: #1e293b;
-            border: 1px solid #334155;
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
             border-radius: 8px;
             padding: 25px;
         }
@@ -210,7 +211,7 @@
         }
 
         .fact-pattern {
-            background: #0f172a;
+            background: var(--color-bg-primary);
             border-left: 3px solid #475569;
             padding: 15px;
             margin-bottom: 20px;
@@ -218,37 +219,37 @@
         }
 
         .fact-pattern h3 {
-            color: #cbd5e1;
+            color: var(--color-text-primary);
             margin-bottom: 10px;
             font-size: 1rem;
         }
 
         .fact-pattern p {
-            color: #cbd5e1;
+            color: var(--color-text-primary);
             margin-bottom: 10px;
             line-height: 1.7;
         }
 
         .question-text {
-            background: #0f172a;
+            background: var(--color-bg-primary);
             padding: 15px;
             border-radius: 4px;
             margin-bottom: 20px;
-            color: #cbd5e1;
+            color: var(--color-text-primary);
             border-left: 3px solid #0ea5e9;
         }
 
         .question-text strong {
-            color: #e2e8f0;
+            color: var(--color-text-primary);
         }
 
         textarea {
             width: 100%;
             min-height: 300px;
             padding: 15px;
-            background: #0f172a;
-            color: #e2e8f0;
-            border: 1px solid #334155;
+            background: var(--color-bg-primary);
+            color: var(--color-text-primary);
+            border: 1px solid var(--color-border);
             border-radius: 4px;
             font-family: 'Courier New', monospace;
             font-size: 0.95rem;
@@ -289,7 +290,7 @@
 
         .btn-secondary {
             background: #334155;
-            color: #e2e8f0;
+            color: var(--color-text-primary);
         }
 
         .btn-secondary:hover {
@@ -344,11 +345,11 @@
 
         .q-btn.unanswered {
             background: #7f1d1d;
-            color: #e2e8f0;
+            color: var(--color-text-primary);
         }
 
         .model-answer {
-            background: #0f172a;
+            background: var(--color-bg-primary);
             border-left: 4px solid #16a34a;
             padding: 20px;
             border-radius: 4px;
@@ -367,14 +368,14 @@
         }
 
         .model-answer p {
-            color: #cbd5e1;
+            color: var(--color-text-primary);
             margin-bottom: 10px;
             line-height: 1.7;
         }
 
         .rubric {
-            background: #0f172a;
-            border: 1px solid #334155;
+            background: var(--color-bg-primary);
+            border: 1px solid var(--color-border);
             border-radius: 4px;
             padding: 15px;
             margin-top: 15px;
@@ -395,8 +396,8 @@
             display: flex;
             align-items: center;
             padding: 8px 0;
-            color: #cbd5e1;
-            border-bottom: 1px solid #334155;
+            color: var(--color-text-primary);
+            border-bottom: 1px solid var(--color-border);
         }
 
         .rubric-item:last-child {
@@ -412,8 +413,8 @@
         }
 
         .exam-summary {
-            background: #1e293b;
-            border: 1px solid #334155;
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
             border-radius: 8px;
             padding: 20px;
             margin-bottom: 20px;
@@ -423,8 +424,8 @@
             display: flex;
             justify-content: space-between;
             padding: 10px 0;
-            border-bottom: 1px solid #334155;
-            color: #cbd5e1;
+            border-bottom: 1px solid var(--color-border);
+            color: var(--color-text-primary);
         }
 
         .summary-stat:last-child {
@@ -466,8 +467,8 @@
         }
 
         .results-summary {
-            background: #1e293b;
-            border: 2px solid #334155;
+            background: var(--color-bg-secondary);
+            border: 2px solid var(--color-border);
             border-radius: 8px;
             padding: 30px;
             margin-bottom: 30px;
@@ -477,7 +478,7 @@
         }
 
         .result-stat {
-            background: #0f172a;
+            background: var(--color-bg-primary);
             padding: 20px;
             border-radius: 4px;
             border-left: 4px solid #2563eb;
@@ -496,8 +497,8 @@
         }
 
         .exam-answers {
-            background: #1e293b;
-            border: 1px solid #334155;
+            background: var(--color-bg-secondary);
+            border: 1px solid var(--color-border);
             border-radius: 8px;
             padding: 25px;
             text-align: left;
@@ -506,7 +507,7 @@
 
         .answer-review {
             margin-bottom: 30px;
-            border-bottom: 1px solid #334155;
+            border-bottom: 1px solid var(--color-border);
             padding-bottom: 30px;
         }
 
@@ -527,7 +528,7 @@
         }
 
         .your-answer {
-            background: #0f172a;
+            background: var(--color-bg-primary);
             padding: 15px;
             border-left: 3px solid #f97316;
             border-radius: 4px;
@@ -545,7 +546,7 @@
         }
 
         .word-count {
-            color: #94a3b8;
+            color: var(--color-text-secondary);
             font-size: 0.85rem;
             margin-top: 5px;
         }
@@ -583,6 +584,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="../theme.css">
 </head>
 <body>
     <div class="container">
@@ -1099,9 +1101,9 @@
             // Color warnings
             const timer = document.getElementById('timerDisplay');
             timer.classList.remove('warning', 'danger');
-            if (timeRemaining < 300) { // 5 minutes
+            if (timeRemaining < 60) { // 1 minute
                 timer.classList.add('danger');
-            } else if (timeRemaining < 900) { // 15 minutes
+            } else if (timeRemaining < 300) { // 5 minutes
                 timer.classList.add('warning');
             }
         }
@@ -1172,5 +1174,7 @@
         document.getElementById('examScreen').style.display = 'none';
         document.getElementById('resultsScreen').classList.remove('show');
     </script>
+    <script src="../shared.js"></script>
+    <script src="../navbar.js"></script>
 </body>
 </html>
